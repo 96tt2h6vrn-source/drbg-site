@@ -15,7 +15,7 @@ Live: https://drbg-reports.netlify.app (Netlify project `drbg-reports`)
 
 ## How the scout portal works
 
-1. A scout signs in at `/report/` (footer link "Scout portal").
+1. A scout signs in at `/report/` (footer link "Scout Portal").
 2. "+ New report" opens the five-step form: Player, Bio, Grades, Summary, Development plan. It saves to the server as you type.
 3. Scouts can "Send to Don for review". Admins (Don, Sean) can Publish.
 4. Published reports appear in the Player Portal and at `/report/?p=<id>`.
