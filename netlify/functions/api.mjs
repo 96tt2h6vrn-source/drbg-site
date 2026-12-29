@@ -5,7 +5,7 @@
 // Auth: username + password (scrypt), signed session cookie (SESSION_SECRET).
 import { getStore } from "@netlify/blobs";
 import { scryptSync, randomBytes, timingSafeEqual, createHmac } from "node:crypto";
-import ORG from "./org.active.json";
+import ORG from "../lib/org.active.mjs";
 import { validate, textKeys, allTools } from "../../scripts/validate.mjs";
 
 const problems = validate(ORG);

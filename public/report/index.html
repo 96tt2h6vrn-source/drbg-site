@@ -68,7 +68,7 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 56px}
 .bh span b{font:800 1.4rem/1 var(--d);color:var(--ink)}
 .bio{font-size:1.04rem;max-width:72ch}
 .sum{background:var(--tile);border-left:6px solid var(--or);padding:16px 18px;font-size:1.04rem}
-.pstep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pstep{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px;margin-top:12px}
 .pstep div{border:1px solid var(--line);padding:8px 10px;font-size:.85rem;color:var(--soft)}
 .pstep div b{display:block;color:var(--ink);font:800 1.05rem/1.1 var(--d);text-transform:uppercase}
 .pstep div.on{background:var(--navy);border-color:var(--navy);color:#DCE6F0}.pstep div.on b{color:#fff}
@@ -90,7 +90,7 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 56px}
 .dev p{color:var(--soft)}
 .focus{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .focus span{background:var(--chip);color:var(--orink);font-weight:700;padding:5px 12px;border-radius:999px;font-size:.88rem}
-.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.scale{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:4px}
 .scale div{background:var(--tile);padding:8px;font-size:.8rem;color:var(--soft)}
 .scale b{display:block;font:800 1.4rem/1 var(--d);color:var(--ink)}
 @media(max-width:620px){.scale{grid-template-columns:1fr 1fr}}
@@ -334,7 +334,7 @@ function renderReport(){
   <section class="blk"><div class="bh"><h3>Bio</h3>${D.draft ? '<span class="draftflag">Draft grades</span>' : ""}</div><p class="bio">${ph(D.bio, "Add a short bio in the scout portal.")}</p>${(D.metrics || []).length ? `<div class="metrics">${D.metrics.map(([v,u,l]) => `<div><b>${esc(v)}${u ? ` <small>${esc(u)}</small>` : ""}</b><small>${esc(l)}</small></div>`).join("")}</div>` : ""}</section>
   <section class="blk"><div class="bh"><h3>${PROJ.length ? "Summary and projection" : "Summary"}</h3></div>
     <p class="sum">${ph(D.sum, "Add the summary in the scout portal.")}</p>
-    ${PROJ.length ? `<div class="pstep">${PROJ.map(([h,t],i) => `<div class="${D.proj === i + 1 ? "on" : ""}"><b>${i + 1} · ${esc(h)}</b>${esc(t)}</div>`).join("")}</div>` : ""}</section>
+    ${PROJ.length ? `<div class="pstep" style="--n:${Math.min(PROJ.length, 4)}">${PROJ.map(([h,t],i) => `<div class="${D.proj === i + 1 ? "on" : ""}"><b>${i + 1} · ${esc(h)}</b>${esc(t)}</div>`).join("")}</div>` : ""}</section>
   <section class="blk two">${c.secs.map(toolBlock).join("")}</section>
   ${(RO && !hasPlan) || !(AREAS.length || D.focus) ? "" : `<section class="blk"><div class="bh"><h3>Development plan</h3></div>
     <div class="two dev">
@@ -342,7 +342,7 @@ function renderReport(){
     </div>
     ${focus.length ? `<h5 style="font:700 .72rem/1 var(--b);text-transform:uppercase;letter-spacing:.1em;color:var(--orink);margin:18px 0 6px">Work on first</h5><div class="focus">${focus.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}</section>`}
   <section class="blk"><div class="bh"><h3>Grading scale</h3><span>${esc(O.grading.formula || "")}</span></div>
-    <div class="scale" style="grid-template-columns:repeat(${Math.min(SCALE.length, 5)},1fr)">${[...SCALE].reverse().map(x => `<div><b>${x.value}</b>${esc(x.label)}${x.equivalent ? `<br>≈${esc(x.equivalent)}${O.grading.equivalentSuffix ? " " + esc(O.grading.equivalentSuffix) : ""}` : ""}</div>`).join("")}</div></section>
+    <div class="scale" style="--n:${Math.min(SCALE.length, 7)}">${[...SCALE].reverse().map(x => `<div><b>${x.value}</b>${esc(x.label)}${x.equivalent ? `<br>≈${esc(x.equivalent)}${O.grading.equivalentSuffix ? " " + esc(O.grading.equivalentSuffix) : ""}` : ""}</div>`).join("")}</div></section>
   <div class="sig"><span>Evaluator: <b>${ph(D.scout, "Name")}</b></span>${O.people.reviewer ? `<span>Reviewed by: <b>${esc(O.people.reviewer)}</b></span>` : ""}<span>${esc(O.org.reportCredit || "")}</span></div>${RO && (RO.note || RO.sources) ? `<p class="srcs">${esc(RO.note)} ${RO.sources}</p>` : ""}`;
 }
 
