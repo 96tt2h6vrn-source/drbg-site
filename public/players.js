@@ -1,26 +1,26 @@
-/* DRBG player reports. One entry per player, same shape the scout form saves. */
+/* DRBG sample player reports. Names and identifying details are changed. Same shape the scout portal saves. */
 window.DRBG_PLAYERS = {
- "berry": {
-  "id": "berry",
+ "morrow": {
+  "id": "morrow",
   "kind": "pos",
   "proj": 3,
   "photo": "",
-  "name": "Jet Berry",
-  "pos": "SS / 2B (MIF)",
+  "name": "Jace Morrow",
+  "pos": "SS / 2B",
   "num": "5",
   "ht": "5'10\"",
   "wt": "175",
   "bats": "Switch",
   "thr": "Right",
   "grad": "2026",
-  "hs": "Queen Creek HS",
-  "team": "CBA Marucci",
-  "home": "Queen Creek, AZ",
-  "next": "Arizona State",
+  "hs": "",
+  "team": "",
+  "home": "Arizona",
+  "next": "Division I commit",
   "ev": "Fall Top Prospects Showcase · Phoenix, Arizona",
   "date": "2026-09-27",
   "scout": "Scout code DR",
-  "bio": "Switch-hitting middle infielder with a second-base profile now and the actions to stay at shortstop. Pull-side from the left side, more contact oriented from the right. Plus runner with 70-grade run times at showcases. Father Perry was a 4th-round pick of the Astros in 1990. Brother Jacob was the No. 6 overall pick of the Marlins in 2022. Mother Lana played college volleyball; sisters Jade and Jenae play college softball. PBR No. 87 nationally (No. 3 in Arizona). Perfect Game No. 115 nationally (No. 1 Arizona SS). 6A Conference Offensive Player of the Year. 2026 All-Arizona premier shortstop. Top-250 draft prospect for PBR and ESPN.",
+  "bio": "Switch-hitting middle infielder with the actions to stay at shortstop. Has grown from 5'6\" and 135 lb in our first look in 2021 to 5'10\" and 175 lb. Plus runner with 70-grade run times, and a lead-off profile at the plate.",
   "sum": "Developing into a true shortstop with speed and explosiveness on the bases and in the field. His bat plays up, and his approach and aggressiveness will carry him beyond the next level. Quick hands and feet, a quick release and a strong arm. Confidence and awareness far beyond his age, with great makeup: grounded, focused and coachable. A player with a plus future.",
   "pD": "Has grown from 5'6\" and 135 lb in our first look to 5'10\" and 175 lb. Quick-reacting middle infielder with a well-proportioned frame, big hands and a quick first step. Reactions and agility well beyond his age group.",
   "pP": "Keep developing naturally: stay long and loose and protect the natural movement he already brings. Off-season functional strength, agility and conditioning focused on movement and core strength.",
@@ -98,56 +98,36 @@ window.DRBG_PLAYERS = {
     "Infield velo"
    ],
    [
-    "93",
-    "mph",
-    "Outfield velo"
-   ],
-   [
-    "93",
-    "mph",
-    "Exit velo (PG)"
-   ],
-   [
     "74.3",
     "mph",
     "Max barrel speed"
-   ],
-   [
-    ".441",
-    "",
-    "2026 senior AVG"
-   ],
-   [
-    "26",
-    "",
-    "SB in 33 games"
    ]
   ],
   "draft": true,
-  "note": "Grades are 2026 draft grades seeded from DRBG's 2021 and 2022 evaluations of this player.",
-  "sources": "Sources: <a href=\"https://thesundevils.com/sports/baseball/roster/player/jet-berry\" target=\"_blank\" rel=\"noopener\">Arizona State roster</a>, <a href=\"https://www.perfectgame.org/Players/PlayerProfile.aspx?id=948701\" target=\"_blank\" rel=\"noopener\">Perfect Game</a>, <a href=\"https://fivetool.org/public/players/fae2bf32-ef83-41e7-92d5-5f4f33594104\" target=\"_blank\" rel=\"noopener\">Five Tool</a>, DRBG evaluations (2021, 2022). Official rosters spell his name \"Jet\"."
+  "note": "Sample report. Name and identifying details are changed; grades are draft grades based on DRBG evaluations.",
+  "sources": ""
  },
- "bechtel": {
-  "id": "bechtel",
+ "brandt": {
+  "id": "brandt",
   "kind": "pos",
   "proj": null,
   "photo": "",
-  "name": "Elijah Bechtel",
-  "pos": "3B / SS (C/UT on PG)",
+  "name": "Eli Brandt",
+  "pos": "3B / SS",
   "num": "33",
   "ht": "6'1\"",
   "wt": "180",
   "bats": "Right",
   "thr": "Right",
   "grad": "2025",
-  "hs": "Damien HS, La Verne",
-  "team": "TC Top Prospects - Murphy",
-  "home": "Upland, CA",
-  "next": "Army commit (football)",
+  "hs": "",
+  "team": "TC Top Prospects",
+  "home": "California",
+  "next": "Two-sport college athlete",
   "ev": "TC Top Prospects · Tucson, Arizona",
   "date": "2021-09-23",
   "scout": "Scout code SM",
-  "bio": "Premium two-sport athlete with a football body: big, strong and fast. Right-handed hitter with pull-side loft power and a strong, accurate arm on the left side of the infield. Also caught (C/UT on his Perfect Game profile). In March 2021 our scout saw him at full strength and called him a Kirk Gibson / Darren Erstad type motor. In September he hit only, so several fielding grades carry over from March. Wide receiver and safety at Damien. Committed to Army, where he is now a freshman running back.",
+  "bio": "Premium two-sport athlete with a football body: big, strong and fast. Right-handed hitter with pull-side loft power and a strong, accurate arm on the left side of the infield. Seen twice in 2021; in September he hit only, so several fielding grades carry over from the March look.",
   "sum": "Top notch athlete. Natural strength and body control, along with now run ability. Impressive ability to swing the bat. Overall hitter's instincts must improve, and will as he gets more game at-bats and matures. Impressive makeup. Very mature, controlled and focused. Aggressive but under control. This kid is the real deal. It was a pleasure to be around him. If he keeps working he has a bright future ahead of him. March 2021: Premium athlete with a very good motor. At 14 you could put him on the field with the best players in his age group in baseball or football and he would not be overmatched. A high-effort guy learning to regulate his ability and play cleaner and smoother fundamentally. Kirk Gibson / Darren Erstad type motor.",
   "pD": "",
   "pP": "",
@@ -212,50 +192,40 @@ window.DRBG_PLAYERS = {
    [
     "4.50",
     "sec",
-    "Home to 1B (DRBG)"
+    "Home to 1B"
    ],
    [
     "3.65",
     "sec",
-    "Stolen base (DRBG)"
-   ],
-   [
-    "81",
-    "mph",
-    "FB velo (PG, 5/2021)"
-   ],
-   [
-    "439",
-    "yds",
-    "Receiving, 2023 football"
+    "Stolen base"
    ]
   ],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources. Earlier grades come from his March 21, 2021 DRBG report.",
-  "sources": "Sources: <a href=\"https://www.perfectgame.org/Players/Playerprofile.aspx?ID=766090\" target=\"_blank\" rel=\"noopener\">Perfect Game</a>, <a href=\"https://playncs.com/baseball/Players/Details/18236/elijah-bechtel\" target=\"_blank\" rel=\"noopener\">NCS</a>, <a href=\"https://www.maxpreps.com/ca/la-verne/damien-spartans/athletes/elijah-bechtel/?careerid=mkvv39u84igee\" target=\"_blank\" rel=\"noopener\">MaxPreps</a>, <a href=\"https://prepredzone.com/player/elijah-bechtel/\" target=\"_blank\" rel=\"noopener\">Prep Redzone</a>, <a href=\"https://goarmywestpoint.com/sports/football/roster/elijah-bechtel/25157\" target=\"_blank\" rel=\"noopener\">Army roster</a>, DRBG reports (March and September 2021)."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  },
- "benson": {
-  "id": "benson",
+ "brooks": {
+  "id": "brooks",
   "kind": "pit",
   "proj": null,
   "photo": "",
-  "name": "Ethan Benson",
-  "pos": "P/1B",
+  "name": "Evan Brooks",
+  "pos": "RHP / 1B",
   "num": "19",
   "ht": "6'0\"",
   "wt": "190",
   "bats": "Right",
   "thr": "Right",
   "grad": "2025",
-  "hs": "Bella Vista HS",
-  "team": "TC Top Prospects Bates",
-  "home": "Orangevale, CA",
-  "next": "Uncommitted (Five Tool)",
+  "hs": "",
+  "team": "TC Top Prospects",
+  "home": "California",
+  "next": "",
   "ev": "TC Top Prospects · Tucson, Arizona",
   "date": "2021-09-20",
   "scout": "Scout code SM",
-  "bio": "Power arm with a starter's body. Fastball with heavy life up and sink down, plus a straight changeup he trusts in big counts. Also a threat with the bat; two-way future depends on his defense. Class of 2025 RHP/1B from Bella Vista High School in Orangevale, California. Grew to 6'1\" and 205 lb. Listed as uncommitted on Five Tool.",
-  "sum": "Power arm in the making. Mature and focused, a workhorse on the mound. Shows solid mechanics, well advanced for age, but still with room to grow and improve as strength and aptitude increase. Ethan shows excellent command of the strike zone, delivers strikes in high stakes situations and uses off speed to pair well with live arm in advanced pitch sequences. While Ethan has potential high ceiling on the mound at college levels, his competitive drive will make him a competitive threat at least at high school level. He shows ability to elevate his game with the bat and carry his team when necessary. High baseball IQ and solid mechanics at the plate make him a potential threat as a two way player. This potential to pitch and play/hit will be determined by his ability to develop into an above average defender moving forward.",
+  "bio": "Power arm with a starter's body. Fastball with heavy life up and sink down, plus a straight changeup he trusts in big counts. Also a threat with the bat; his two-way future depends on his defense.",
+  "sum": "Power arm in the making. Mature and focused, a workhorse on the mound. Shows solid mechanics, well advanced for age, but still with room to grow and improve as strength and aptitude increase. Evan shows excellent command of the strike zone, delivers strikes in high stakes situations and uses off speed to pair well with live arm in advanced pitch sequences. While Evan has potential high ceiling on the mound at college levels, his competitive drive will make him a competitive threat at least at high school level. He shows ability to elevate his game with the bat and carry his team when necessary. High baseball IQ and solid mechanics at the plate make him a potential threat as a two way player. This potential to pitch and play/hit will be determined by his ability to develop into an above average defender moving forward.",
   "pD": "",
   "pP": "",
   "sD": "",
@@ -317,15 +287,15 @@ window.DRBG_PLAYERS = {
   },
   "metrics": [],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources.",
-  "sources": "Sources: DRBG report (Sept 2021), <a href=\"https://fivetool.org/players/4c812741-a79e-4fbb-8816-25ad8427c225\" target=\"_blank\" rel=\"noopener\">Five Tool</a>."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  },
- "baig": {
-  "id": "baig",
+ "bell": {
+  "id": "bell",
   "kind": "pit",
   "proj": null,
   "photo": "",
-  "name": "Fayz Baig",
+  "name": "Farris Bell",
   "pos": "LHP",
   "num": "9",
   "ht": "6'0\"",
@@ -333,14 +303,14 @@ window.DRBG_PLAYERS = {
   "bats": "Right",
   "thr": "Left",
   "grad": "2025",
-  "hs": "RHAM HS",
-  "team": "TC Top Prospects Bates",
-  "home": "Marlborough, CT",
-  "next": "Long Island University commit",
+  "hs": "",
+  "team": "TC Top Prospects",
+  "home": "Connecticut",
+  "next": "Division I commit",
   "ev": "TC Top Prospects · Tucson, Arizona",
   "date": "2021-09-17",
   "scout": "Scout code RG",
-  "bio": "Our 2021 scout projected the fastball to reach the high 80s in a couple of years. Perfect Game had him at 88 in July 2024, up 10 mph since 2021. Perfect Game Top 500 nationally (No. 169 LHP). No. 20 overall and No. 4 LHP in Connecticut. Also plays 1B and OF.",
+  "bio": "Left-handed pitcher with good size and athleticism. Our 2021 scout projected the fastball to reach the high 80s in a couple of years, and it did. Also plays first base and the outfield.",
   "sum": "Gifted young left handed pitcher with good size and athleticism to project average FB velocity future. Cerebral pitcher. Smart and will figure things out to get hitters out. Competes very well. Struggled with control but battled and never gave into hitters. Made pitches when he had to. Like his dedication and passion for the game. Development of secondary pitches and minor mechanical adjustment in delivery will allow chance to be contributor beyond high school. Likes to hit and will continue to improve with bat. If he hits he will play. Like him now as a LHP. Best days ahead for this young player.",
   "pD": "",
   "pP": "",
@@ -401,54 +371,33 @@ window.DRBG_PLAYERS = {
     "Struggled with CB control in light AZ air and getting on top to pull down on pitch. Difficult to throw breaking pitches in AZ. Will improve in future. Correctable mechanical adjustment with physical maturity and experience."
    ]
   },
-  "metrics": [
-   [
-    "88",
-    "mph",
-    "FB velo (PG, 7/2024)"
-   ],
-   [
-    "87",
-    "mph",
-    "1B velo (PG)"
-   ],
-   [
-    "94",
-    "mph",
-    "Exit velo (PG)"
-   ],
-   [
-    "7.80",
-    "sec",
-    "60-yard dash"
-   ]
-  ],
+  "metrics": [],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources.",
-  "sources": "Sources: <a href=\"https://www.perfectgame.org/Players/PlayerProfile.aspx?ID=877559\" target=\"_blank\" rel=\"noopener\">Perfect Game</a>, DRBG report (Sept 2021). Match based on name, position and handedness."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  },
- "senstock": {
-  "id": "senstock",
+ "sandoval": {
+  "id": "sandoval",
   "kind": "pit",
   "proj": null,
   "photo": "",
-  "name": "Joey Senstock",
-  "pos": "RHP/ 3B/ C",
+  "name": "Joe Sandoval",
+  "pos": "RHP / 3B / C",
   "num": "34",
   "ht": "6'0\"",
   "wt": "160",
   "bats": "Right",
   "thr": "Right",
   "grad": "2025",
-  "hs": "Lincoln East HS",
-  "team": "TC Top Prospects Bates",
-  "home": "Lincoln, NE",
-  "next": "University of Nebraska",
+  "hs": "",
+  "team": "TC Top Prospects",
+  "home": "Nebraska",
+  "next": "Division I commit",
   "ev": "TC Top Prospects · Tucson, Arizona",
   "date": "2021-09-22",
   "scout": "Scout code MT",
-  "bio": "Our scout called him a multi-faceted Division 1 future player in 2021. He committed to Nebraska months later and is now a Husker infielder. Strike thrower with a live fastball and a true swing-and-miss curveball. Steady at 3B with plus range, and a sub-2.0 pop time behind the plate. His high school coach calls him \"Mr. Reliable\" and an elite defender.",
-  "sum": "Multi faceted div 1 future player i have nick named him the quiet assasin. Doesnt say much,but dont let his laid back demeanor fool you. Comes to play and can beat you alot of different ways/on the mound he attacks the hitters with a fb cb repitoire that is effective/Strike thrower. works fast and has a quick arm./fb is live down in the zone and cb has late down biting action,a true swing and miss pitch/No fear,here it comes baby,let me see you hit it!! Joey also plays a steady 3b with soft sure hands and plus range to both sides of the bag.Arm is accurate with plenty of carry. Didnt have the pleasure of seeing him catch but has recorded 1.99 pop times with 80 plus miles per hour on throws to 2b/Posess gap to gap hitting approach with glimpses of power as well/Adept bat handler and tough in the clutch. I would work on developing a ch up that will really play up with his quick arm action.If this pitch comes along with his fb and cb,you can circle the wagons!!!. Very humble and team oriented, Going to be a good one .",
+  "bio": "Strike thrower with a live fastball and a true swing-and-miss curveball. Steady at third base with plus range, and a sub-2.0 pop time behind the plate. Our scout called him a multi-faceted Division I future player.",
+  "sum": "Multi faceted div 1 future player i have nick named him the quiet assasin. Doesnt say much,but dont let his laid back demeanor fool you. Comes to play and can beat you alot of different ways/on the mound he attacks the hitters with a fb cb repitoire that is effective/Strike thrower. works fast and has a quick arm./fb is live down in the zone and cb has late down biting action,a true swing and miss pitch/No fear,here it comes baby,let me see you hit it!! Joe also plays a steady 3b with soft sure hands and plus range to both sides of the bag.Arm is accurate with plenty of carry. Didnt have the pleasure of seeing him catch but has recorded 1.99 pop times with 80 plus miles per hour on throws to 2b/Posess gap to gap hitting approach with glimpses of power as well/Adept bat handler and tough in the clutch. I would work on developing a ch up that will really play up with his quick arm action.If this pitch comes along with his fb and cb,you can circle the wagons!!!. Very humble and team oriented, Going to be a good one .",
   "pD": "",
   "pP": "",
   "sD": "",
@@ -512,49 +461,34 @@ window.DRBG_PLAYERS = {
    [
     "1.99",
     "sec",
-    "Pop time (2021)"
-   ],
-   [
-    "1.94",
-    "sec",
-    "Pop time (self-reported)"
-   ],
-   [
-    "98",
-    "mph",
-    "Exit velo (camp)"
-   ],
-   [
-    ".336",
-    "",
-    "HS career AVG"
+    "Pop time"
    ]
   ],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources.",
-  "sources": "Sources: <a href=\"https://nebraska.rivals.com/news/husker-bsb-nabs-first-class-of-2025-commit-in-c-ss-joey-senstock\" target=\"_blank\" rel=\"noopener\">Rivals</a>, <a href=\"https://www.klkntv.com/?p=4269538\" target=\"_blank\" rel=\"noopener\">KLKN-TV</a>, DRBG report (Sept 2021)."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  },
- "majerus": {
-  "id": "majerus",
+ "meyer": {
+  "id": "meyer",
   "kind": "pit",
   "proj": null,
   "photo": "",
-  "name": "Landon Majerus",
-  "pos": "RHP/RF",
+  "name": "Landon Meyer",
+  "pos": "RHP / RF",
   "num": "27",
   "ht": "6'4\"",
   "wt": "200",
   "bats": "Right",
   "thr": "Right",
   "grad": "2025",
-  "hs": "Waconia HS",
-  "team": "TC Top Prospects Bates",
-  "home": "Waconia, MN",
-  "next": "University of St. Thomas (MN)",
+  "hs": "",
+  "team": "TC Top Prospects",
+  "home": "Minnesota",
+  "next": "Division I commit",
   "ev": "TC Top Prospects · Tucson, Arizona",
   "date": "2021-09-21",
   "scout": "Scout code MT",
-  "bio": "Our 2021 scout said he could easily add 20 more pounds and would settle in once fully grown. He is now 225 lb and pitching in Division I. Perfect Game Top 500 nationally (No. 418 RHP). No. 14 overall and No. 6 RHP in Minnesota.",
+  "bio": "Tall, projectable right-hander. Our 2021 scout said he could easily add 20 more pounds and would settle in once fully grown, and he has.",
   "sum": "Future div 1 rhs. Has ways to go but cant teach size and strength. Alot left to fill large body type.could easily handle 20 more lbs going forward. Exhibits above ave arm strength and good bdy control for big guy!!! Because of size and long levers he has alot of moving parts which effects overall command of pitches.The fact that he is still growing will effect timing as well.Will settle in once he is fully grown and gets grounded/fb has late life when down in the zone,breaking ball is more of a cement mixer at this time.ch up is work in progress.Mechanically one thing that will help him is to keep eyes on the target when throwing.Has penchant to look down and lose target prior to pitch.if you want to look down do it before starting delivery to plate. He also showed me good athleticism in rf with quick first step and closing speed .At the plate has long casting action with early front side.This effects his inability to stay in the strike zone for a longer period of time.Suggest practicing using a very short bat to help him with connection in swing. Has plus make up, he is a happy kid and fun to be around/his teammates like him.",
   "pD": "",
   "pP": "",
@@ -615,38 +549,17 @@ window.DRBG_PLAYERS = {
     "ways to go"
    ]
   },
-  "metrics": [
-   [
-    "91",
-    "mph",
-    "FB velo (PG, 6/2024)"
-   ],
-   [
-    "7.34",
-    "sec",
-    "60-yard dash"
-   ],
-   [
-    "2.59",
-    "",
-    "HS senior ERA"
-   ],
-   [
-    "37",
-    "",
-    "Senior strikeouts"
-   ]
-  ],
+  "metrics": [],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources.",
-  "sources": "Sources: <a href=\"https://tommiesports.com/sports/baseball/roster/landon-majerus/11599\" target=\"_blank\" rel=\"noopener\">St. Thomas roster</a>, <a href=\"https://perfectgame.org/Players/Playerprofile.aspx?ID=1125000\" target=\"_blank\" rel=\"noopener\">Perfect Game</a>, DRBG report (Sept 2021)."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  },
- "woltz": {
-  "id": "woltz",
+ "walsh": {
+  "id": "walsh",
   "kind": "pit",
   "proj": null,
   "photo": "",
-  "name": "Ethin Woltz",
+  "name": "Ethan Walsh",
   "pos": "RHP",
   "num": "25",
   "ht": "6'2\"",
@@ -654,14 +567,14 @@ window.DRBG_PLAYERS = {
   "bats": "Right",
   "thr": "Right",
   "grad": "2025",
-  "hs": "Cherokee Trail HS",
-  "team": "Colorado Aces",
-  "home": "Aurora, CO",
-  "next": "University of New Mexico",
+  "hs": "",
+  "team": "Club team",
+  "home": "Colorado",
+  "next": "Division I commit",
   "ev": "Colorado Aces · Denver, Colorado",
   "date": "2021-07-24",
   "scout": "Scout code RD",
-  "bio": "Our 2021 scout saw the components of a projectable RHP and recommended lowering his slot a tick. He grew to 6'4\" and added close to 10 mph to his fastball by 2024. Perfect Game Top 500 recruit and No. 7 overall in Colorado (No. 4 RHP). Three-year varsity letterman at Cherokee Trail.",
+  "bio": "Projectable right-hander. Our 2021 scout saw the components of a starter and recommended lowering his slot a tick. He grew to 6'4\" and added close to 10 mph to his fastball.",
   "sum": "Solid/Quality RHP. Many of the components and similarities for a RHP to project and improve. He might be more athletic than he knows. He's got a good feel to pitch. Works fast. Very good awareness. Competes. Certainly a chance for a good delivery down the road. Expecting success with a commitment to training and development, leading to more consistency down the road. He's a baseball player who pitches, not just a pitcher participant. Tool development in all phases (hitting, fielding, base running) will only help to serve his development on the mound. Plus, for now, he's plenty athletic enough to continue to play the field and hit. There's some work to do with speed and agility athletically; and tempo and arm slot in his delivery. Tends to rush pace at times, and it has a converse affect - he loses his own tempo trying to force pace. If he can learn to regulate it and vary it better, he could be on to something with his approach. The primary adjustment I would recommend is maintaining a level head and eyes through finish and lowering his slot a tic from near 12 o'clock to about 10 o'clock. I believe it will help his arm strength and command and secondary stuff as well. A year away from being ready to elevate his stock competitively and take his crack a players 2-3 years above grade level. Finishing the recommendations will be just the work needed to transition to the upper levels of HS competition. He listened and was coachable when we talked about his mechanics. A young player looking to get better. Every reason to keep working.",
   "pD": "",
   "pP": "",
@@ -722,30 +635,9 @@ window.DRBG_PLAYERS = {
     "I like his chance for a breaking ball. He creates pretty good spin on the ball (flat ground work with breaking balls and change ups to improve feel and consistency). The action is late with more cross plane than down plane. It's more of a chase pitch presently than something he can attack hitters with in key counts."
    ]
   },
-  "metrics": [
-   [
-    "89",
-    "mph",
-    "FB max (PBR, 2/2024)"
-   ],
-   [
-    "2284",
-    "rpm",
-    "FB spin"
-   ],
-   [
-    "79–80",
-    "mph",
-    "Curveball"
-   ],
-   [
-    "82–83",
-    "mph",
-    "Changeup"
-   ]
-  ],
+  "metrics": [],
   "draft": false,
-  "note": "Grades and comments are DRBG's original evaluation. Player background comes from public sources.",
-  "sources": "Sources: <a href=\"https://golobos.com/sports/baseball/roster/player/ethin-woltz\" target=\"_blank\" rel=\"noopener\">New Mexico roster</a>, <a href=\"https://www.prepbaseballreport.com/profiles/CO/Ethin-Woltz-7139682540\" target=\"_blank\" rel=\"noopener\">Prep Baseball Report</a>, DRBG report (July 2021)."
+  "note": "Sample report. Grades and scout notes come from a DRBG evaluation; the player's name and identifying details are changed.",
+  "sources": ""
  }
 };
