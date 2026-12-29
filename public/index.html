@@ -332,10 +332,7 @@ footer .brand small{color:var(--ink-soft)}
 .teaser{grid-template-columns:minmax(0,1fr) auto}@media (max-width:720px){.teaser{grid-template-columns:1fr}.teaser .btn{justify-content:center}}
 /* ---------- Player Portal ---------- */
 .links a.portal-link{color:#fff;display:inline-flex;align-items:center;gap:7px}
-.links a{white-space:nowrap}
-.rframe{border-radius:16px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.06),0 24px 48px rgba(16,40,66,.18);border:1px solid var(--line);background:#DCE0E5}
-.rframe iframe{display:block;width:100%;height:min(860px,82vh);border:0}
-.rframe-foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.88rem;color:var(--ink-soft)}@media (min-width:861px) and (max-width:1300px){.links a[href="#approach"]{display:none}}@media (min-width:861px) and (max-width:1120px){.links a[href="#founder"],.links a[href="#process"]{display:none}}@media (min-width:861px) and (max-width:1020px){.links a[href="#grading"]{display:none}}
+.links a{white-space:nowrap}@media (min-width:861px) and (max-width:1300px){.links a[href="#approach"]{display:none}}@media (min-width:861px) and (max-width:1120px){.links a[href="#founder"],.links a[href="#process"]{display:none}}@media (min-width:861px) and (max-width:1020px){.links a[href="#grading"]{display:none}}
 .links a.portal-link::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
 .p-hero{background:var(--band);color:var(--on-band);position:relative;overflow:hidden;isolation:isolate}
 .p-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 90% 0%,rgba(110,166,221,.25),transparent 60%)}
@@ -959,14 +956,39 @@ footer .brand small{color:var(--ink-soft)}
     <div class="head">
       <p class="eyebrow">Sample report</p>
       <h2 class="h2">What families receive</h2>
-      <p class="lede">This is the actual one-page report every player gets: photo and vitals, the overall score, a bio, the scout's summary and projection, every tool graded with notes, and a development plan. Scroll inside the page to read it all.</p>
+      <p class="lede">An interactive look at a DRBG player profile. Switch between athletic, baseball and pitching skills, and tap any tool to read the scout's note. The full report puts it all on one page.</p>
     </div>
-    <div class="rframe">
-      <iframe src="/report/?p=morrow&amp;embed=1" title="Sample DRBG player report for Jace Morrow" loading="lazy"></iframe>
-    </div>
-    <div class="rframe-foot">
-      <span><span class="sample-flag">Sample</span>&nbsp; Draft grades · name and details changed</span>
-      <a class="btn btn-primary" href="/report/?p=morrow" style="padding:11px 18px">Open the full report <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+    <div class="report">
+      <div class="r-head">
+        <div class="pc-avatar">JM</div>
+        <div style="min-width:0">
+          <h3>Jace Morrow</h3>
+          <div class="r-meta">
+            <span class="chip">SS / 2B</span><span class="chip">5'10" · 175</span><span class="chip">Bats S · Throws R</span><span class="chip">Arizona</span><span class="chip hot">D-I commit</span>
+          </div>
+        </div>
+        <div class="r-ofp"><b id="rOfp">5</b><span>OFP · <span id="rAvg"></span> avg</span></div>
+      </div>
+      <div class="tabs" role="tablist" id="tabs" aria-label="Skill areas"></div>
+      <div class="r-body">
+        <div class="radar-box">
+          <h4 id="secName"></h4>
+          <p class="sub" id="secLead"></p>
+          <svg class="radar" id="radar" viewBox="-205 -142 410 284" role="img" aria-label="Tool grades chart"></svg>
+          <div class="legend" id="legend">
+            <span><i style="background:var(--orange)"></i>2026 grade</span>
+            <span><i style="background:var(--surface);border:2.5px solid var(--navy)"></i>Earlier DRBG grade</span>
+          </div>
+          <div class="sec-score" id="secScore"></div>
+        </div>
+        <div class="toollist" id="toolList"></div>
+      </div>
+      <div class="r-foot">
+        <span><span class="sample-flag">Draft grades</span>&nbsp; Seeded from DRBG's 2021 and 2022 looks</span>
+        <div class="proj" aria-label="Present projection"><span>Solid HS</span><span>Beyond HS</span><span class="on">Beyond college</span></div>
+        <a class="btn btn-primary" href="/report/?p=morrow" style="padding:11px 18px">Open Jace's full report <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1414,7 +1436,8 @@ const score = s => { const g = s.tools.filter(t => t[1] != null); const tot = g.
 let allT = 0, allN = 0;
 SECTIONS.forEach(s => { const c = score(s); allT += c.tot; allN += c.n; });
 const overall = allT / allN;
-
+$("#rAvg").textContent = f2(overall);
+$("#rOfp").textContent = Math.round(overall);
 
 /* nav */
 const nav = $("#nav"), menuBtn = $("#menuBtn");
@@ -1552,7 +1575,8 @@ function makeGrader(el, opts = {}){
     show
   };
 }
-
+const homeGrader = makeGrader({tabs:$("#tabs"), radar:$("#radar"), name:$("#secName"), lead:$("#secLead"), legend:$("#legend"), score:$("#secScore"), tools:$("#toolList")});
+homeGrader.load(SECTIONS);
 
 
 /* ---------- Player Portal ---------- */
