@@ -91,11 +91,13 @@ a{color:inherit}
 .hero{background:var(--band);color:var(--on-band);position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(900px 500px at 85% 10%,rgba(110,166,221,.25),transparent 60%),
-  radial-gradient(600px 400px at 0% 100%,rgba(224,101,58,.18),transparent 60%)}
+  radial-gradient(600px 400px at 0% 100%,rgba(110,166,221,.10),transparent 60%)}
 .chev{position:absolute;z-index:-1;inset:0;pointer-events:none}
 .chev svg{position:absolute;left:-6%;top:0;height:100%;width:auto;opacity:.9}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(56px,8vw,104px)}
-.hero h1{font-size:clamp(3rem,8.4vw,6.2rem);line-height:.88;letter-spacing:-.005em}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(2.1rem,4.5vw,4.1rem);line-height:.95;letter-spacing:-.005em}
+.hero h1 span,.hero h1 em{display:block;white-space:nowrap}
+@media (max-width:420px){.hero h1 span,.hero h1 em{white-space:normal}}
 .hero h1 em{font-style:italic;color:var(--orange)}
 .hero .lede{color:var(--on-band-soft);margin-top:22px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -108,7 +110,28 @@ a{color:inherit}
 /* hero card */
 .pcard{background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:rotate(1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);max-width:480px;justify-self:end;width:100%}
 .pcard:hover{transform:rotate(0) translateY(-4px)}
-@media (max-width:860px){.pcard{justify-self:stretch;max-width:none;transform:none}}
+/* card build-in */
+.pcard.bld{opacity:0;transform:translateY(46px) rotate(-5deg) scale(.9);transition:opacity .55s ease,transform .8s cubic-bezier(.2,1.2,.3,1)}
+.pcard.bld.s1{opacity:1;transform:rotate(1.5deg)}
+.pcard.bld .pc-top{clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.pcard.bld.s2 .pc-top{clip-path:inset(0 0 0 0)}
+.pcard.bld .pc-avatar{transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.pcard.bld.s3 .pc-avatar{transform:scale(1)}
+.pcard.bld .pc-top p,.pcard.bld .pc-tag{opacity:0;transform:translateX(-10px);transition:opacity .4s ease,transform .4s ease}
+.pcard.bld.s4 .pc-top p{opacity:1;transform:none}
+.pcard.bld.s5 .pc-tag{opacity:1;transform:none}
+.pcard.bld .ring,.pcard.bld .mini div{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,1.2,.3,1)}
+.pcard.bld.s5 .ring{opacity:1;transform:none}
+.pcard.bld.s6 .mini div{opacity:1;transform:none}
+.pcard.bld.s6 .mini div:nth-child(2){transition-delay:.15s}
+.pcard.bld .pc-foot{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+.pcard.bld.s7 .pc-foot{opacity:1;transform:none}
+.pcard .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);border-radius:inherit}
+.pcard.s8 .shine{transition:transform .9s ease;transform:translateX(120%)}
+.pcard{position:relative}
+.pc-top h3 .cur{display:inline-block;width:2px;height:.9em;background:var(--orange);margin-left:3px;vertical-align:-.08em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:860px){.pcard,.pcard.bld.s1{justify-self:stretch;max-width:none;transform:none}}
 .pc-top{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--band-2);color:#fff}
 .pc-avatar{width:54px;height:54px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:800 1.5rem/1 var(--f-display);flex:none}
 .pc-top h3{font-size:1.6rem}
@@ -292,7 +315,7 @@ a{color:inherit}
 
 /* ---------- Contact ---------- */
 .contact{background:var(--band);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;position:relative;overflow:hidden;isolation:isolate}
-.contact::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:40px solid rgba(224,101,58,.18);z-index:-1}
+
 .contact h2{font-size:clamp(2.2rem,5vw,3.4rem)}
 .contact p{color:var(--on-band-soft);margin-top:12px;max-width:52ch}
 .mailbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px;display:grid;gap:12px;min-width:0}
@@ -309,7 +332,7 @@ footer .brand small{color:var(--ink-soft)}
 .teaser{grid-template-columns:minmax(0,1fr) auto}@media (max-width:720px){.teaser{grid-template-columns:1fr}.teaser .btn{justify-content:center}}
 /* ---------- Player Portal ---------- */
 .links a.portal-link{color:#fff;display:inline-flex;align-items:center;gap:7px}
-.links a{white-space:nowrap}@media (min-width:861px) and (max-width:1320px){.links a.scout-link{display:none}}
+.links a{white-space:nowrap}@media (min-width:861px) and (max-width:1520px){.links a.scout-link{display:none}}
 .links a.portal-link::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
 .p-hero{background:var(--band);color:var(--on-band);position:relative;overflow:hidden;isolation:isolate}
 .p-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 400px at 90% 0%,rgba(110,166,221,.25),transparent 60%)}
@@ -379,7 +402,7 @@ footer .brand small{color:var(--ink-soft)}
 
 /* ---------- Player report pages ---------- */
 .rv-hero{background:var(--band);color:var(--on-band);position:relative;overflow:hidden;isolation:isolate}
-.rv-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 420px at 85% 0%,rgba(110,166,221,.28),transparent 60%),radial-gradient(500px 360px at 0% 100%,rgba(224,101,58,.16),transparent 60%)}
+.rv-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 420px at 85% 0%,rgba(110,166,221,.28),transparent 60%),radial-gradient(500px 360px at 0% 100%,rgba(110,166,221,.10),transparent 60%)}
 .rv-hero .chev svg{opacity:.7}
 .rv-hero .wrap{padding-block:clamp(40px,6vw,76px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;align-items:end}
 @media (max-width:760px){.rv-hero .wrap{grid-template-columns:1fr}}
@@ -823,17 +846,10 @@ footer .brand small{color:var(--ink-soft)}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="chev" aria-hidden="true">
-    <svg viewBox="0 0 600 1000" preserveAspectRatio="xMinYMid slice">
-      <path d="M0 0 L190 0 L520 500 L190 1000 L0 1000 Z" fill="rgba(255,255,255,.035)"/>
-      <path d="M190 0 L520 500 L190 1000" fill="none" stroke="rgba(224,101,58,.55)" stroke-width="3"/>
-      <path d="M150 0 L480 500 L150 1000" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-    </svg>
-  </div>
   <div class="wrap">
     <div>
       <p class="eyebrow" style="color:#F6A383">Independent player evaluations</p>
-      <h1>Know where you stand. <em>Know what's next.</em></h1>
+      <h1><span>Know where you stand.</span> <em>Know what's next.</em></h1>
       <p class="lede">Former MLB scouts and coaches grade every part of a young player's game, then hand the player and family a clear, honest plan to get better.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#report">See a sample report <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -846,10 +862,11 @@ footer .brand small{color:var(--ink-soft)}
       </div>
     </div>
 
-    <article class="pcard" aria-label="Sample report preview for Jace Morrow">
+    <article class="pcard bld" id="heroCard" aria-label="Sample report preview for Jace Morrow">
+      <span class="shine" aria-hidden="true"></span>
       <div class="pc-top">
         <div class="pc-avatar">JM</div>
-        <div><h3>Jace Morrow</h3><p>SS / 2B · Switch hitter · D-I commit</p></div>
+        <div><h3 id="heroName">Jace Morrow</h3><p>SS / 2B · Switch hitter · D-I commit</p></div>
         <span class="pc-tag">Sample</span>
       </div>
       <div class="pc-body">
@@ -1002,10 +1019,6 @@ footer .brand small{color:var(--ink-soft)}
   <div class="wrap">
     <div class="founder">
       <div class="portrait">
-        <svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <path d="M-40 0 L120 0 L340 250 L120 500 L-40 500 Z" fill="rgba(255,255,255,.05)"/>
-          <path d="M120 0 L340 250 L120 500" fill="none" stroke="rgba(224,101,58,.6)" stroke-width="3"/>
-        </svg>
         <span class="ph-lbl">Photo placeholder</span>
         <div class="nm"><span>Founder</span><b>Don Reynolds</b></div>
       </div>
@@ -1126,7 +1139,6 @@ footer .brand small{color:var(--ink-soft)}
 <main id="rpt" class="view" hidden aria-label="Player development report">
   <div class="pv-banner" id="rvPreview" hidden><div class="wrap"><span>Preview · This is how families will see the report</span><a href="#scout-edit">Back to editor</a></div></div>
   <section class="rv-hero">
-    <div class="chev" aria-hidden="true"><svg viewBox="0 0 600 1000" preserveAspectRatio="xMinYMid slice"><path d="M0 0 L190 0 L520 500 L190 1000 L0 1000 Z" fill="rgba(255,255,255,.035)"/><path d="M190 0 L520 500 L190 1000" fill="none" stroke="rgba(224,101,58,.55)" stroke-width="3"/></svg></div>
     <div class="wrap">
       <div style="min-width:0">
         <a class="back" href="#portal"><svg aria-hidden="true"><use href="#i-arrow"/></svg>All players</a>
@@ -1444,10 +1456,31 @@ addEventListener("scroll", spy, {passive:true});
 /* hero card */
 const heroSecs = SECTIONS.filter(s => !s.ne);
 $("#heroBars").innerHTML = heroSecs.map(s => { const c = score(s); return `<div>${esc(s.name)}<i><s data-w="${c.avg/5*100}"></s></i><em>${f2(c.avg)}</em></div>`; }).join("");
-requestAnimationFrame(() => setTimeout(() => {
-  document.querySelectorAll("#heroBars s").forEach(s => s.style.width = s.dataset.w + "%");
-  $("#heroRing").style.strokeDashoffset = 314.16 * (1 - overall/5);
-}, reduce ? 0 : 150));
+(function buildCard(){
+  const card = $("#heroCard"), nameEl = $("#heroName"), ofpEl = $("#heroOfp");
+  const fill = () => { document.querySelectorAll("#heroBars s").forEach(s => s.style.width = s.dataset.w + "%"); $("#heroRing").style.strokeDashoffset = 314.16 * (1 - overall/5); };
+  if (reduce) { card.classList.remove("bld"); fill(); return; }
+  let t0 = 0;
+  const full = nameEl.textContent, ofp = Math.round(overall);
+  nameEl.textContent = ""; ofpEl.textContent = "0";
+  document.querySelectorAll("#heroBars em").forEach(e => { e.dataset.v = e.textContent; e.textContent = "0.00"; });
+  const at = (ms, fn) => setTimeout(fn, ms + t0), step = n => card.classList.add("s" + n);
+  const count = (el, to, ms, dec) => { const t0 = performance.now(); const tick = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+  const run = () => {
+  at(120, () => step(1));
+  at(520, () => step(2));
+  at(820, () => { step(3); let i = 0; nameEl.innerHTML = '<span class="cur"></span>'; const type = () => { i++; nameEl.innerHTML = esc(full.slice(0, i)) + (i < full.length ? '<span class="cur"></span>' : ""); if (i < full.length) setTimeout(type, 45); }; type(); });
+  at(1250, () => step(4));
+  at(1450, () => { step(5); $("#heroRing").style.strokeDashoffset = 314.16 * (1 - overall/5); count(ofpEl, ofp, 1300, 0); });
+  at(1700, () => { step(6); document.querySelectorAll("#heroBars s").forEach((s, k) => setTimeout(() => s.style.width = s.dataset.w + "%", k * 150)); document.querySelectorAll("#heroBars em").forEach((e, k) => setTimeout(() => count(e, +e.dataset.v, 1100, 2), k * 150)); });
+  at(2500, () => step(7));
+  at(2900, () => step(8));
+  at(3900, () => { card.classList.remove("bld","s1","s2","s3","s4","s5","s6","s7"); });
+  };
+  const r = card.getBoundingClientRect();
+  if (r.top < innerHeight * .9) run();
+  else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); } }, {threshold:.25}); io.observe(card); }
+})();
 
 /* grade picker */
 const picker = $("#picker");
