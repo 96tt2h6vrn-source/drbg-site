@@ -153,6 +153,7 @@ body.ro #tR,body.ro #tF{display:none}
 .st.published{background:#DDF3E4;color:#17663A}.st.review{background:var(--chip);color:var(--orink)}
 .acct summary{cursor:pointer;font-weight:700}.acct .f{display:grid;gap:10px;margin-top:12px;max-width:440px}
 @media(max-width:600px){.rrow{grid-template-columns:1fr}.rrow .acts{justify-content:flex-start}}
+body.embed .bar,body.embed #rNote{display:none}body.embed main{padding:14px 10px 20px}
 </style>
 <script src="/players.js"></script>
 </head>
@@ -305,6 +306,7 @@ const EX = {kind:"pos", proj:3, photo:"",
 const blank = () => ({kind:"pos", proj:null, photo:"", bats:"Right", thr:"Right", g:{}});
 let D, RO = null;
 const pid = new URLSearchParams(location.search).get("p");
+if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed");
 if (pid && window.DRBG_PLAYERS && DRBG_PLAYERS[pid]) { RO = DRBG_PLAYERS[pid]; D = RO; document.body.classList.add("ro"); document.title = RO.name + " · DRBG Player Report"; }
 if (!D) { try { D = JSON.parse(localStorage.getItem("drbg-final") || "null"); } catch {} }
 if (!D) D = structuredClone(EX);
