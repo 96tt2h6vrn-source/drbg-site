@@ -1,0 +1,13 @@
+{
+  "name": "drbg-site",
+  "private": true,
+  "type": "module",
+  "description": "Don Reynolds Baseball Group: website, player reports and scout portal",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  },
+  "engines": { "node": ">=20" }
+}

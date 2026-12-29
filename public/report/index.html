@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRBG Player Report</title>
+<meta name="claude:search" content="A finished Don Reynolds Baseball Group player evaluation report with headshot, vitals, bio, 1-5 tool grades, summary, projection and development plan, plus the simple scout form that fills it in. Navy and orange scouting report sheet with a tap-to-grade evaluator form and live preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--desk:light-dark(#DCE0E5,#0C1520);--paper:light-dark(#FFFFFF,#132131);--tile:light-dark(#EEF0F3,#1A2B3F);--ink:light-dark(#11161D,#E9EEF4);--soft:light-dark(#4B5563,#A2AFBF);--line:light-dark(#D5DAE1,#24364B);
+--navy:light-dark(#173C62,#0F2840);--blue:light-dark(#2C6498,#6EA6DD);--or:light-dark(#E0653A,#E8703F);--orink:light-dark(#B9471F,#F59A76);--chip:light-dark(#FCE6DD,#3A2219);
+--d:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--b:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--d);font-weight:800;text-transform:uppercase;margin:0;line-height:1.02}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar .in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar svg{width:38px;height:38px;border-radius:50%;flex:none}
+.bar b{font:800 1.2rem/1 var(--d);letter-spacing:.03em;margin-right:auto}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.tabs a{color:#C9D6E4;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--or);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 56px}
+.note{font-size:.85rem;color:var(--soft);margin:0 0 12px}
+
+/* ---------- report sheet ---------- */
+.sheet{background:var(--paper);box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.12);overflow:hidden}
+.top{background:var(--navy);color:#fff;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 24px;flex-wrap:wrap}
+.top .brand{display:flex;gap:12px;align-items:center}
+.top svg{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.top h1{font-size:1.5rem}
+.top small{display:block;color:#BCD0E4;font-size:.8rem}
+.top .ev{text-align:right;font-size:.88rem;color:#DCE6F0}
+.top .ev b{display:block;color:#fff;font-weight:700}
+.id{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:24px;padding:26px 24px;align-items:start;border-bottom:1px solid var(--line)}
+@media(max-width:820px){.id{grid-template-columns:150px minmax(0,1fr)}.score{grid-column:1/-1}}
+@media(max-width:520px){.id{grid-template-columns:1fr}.shot{max-width:170px}}
+.shot{aspect-ratio:4/5;background:var(--tile);border:3px solid var(--navy);display:grid;place-items:center;overflow:hidden;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot span{font:800 3.4rem/1 var(--d);color:var(--blue)}
+.shot em{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-style:normal;font-size:.7rem;color:var(--soft)}
+.who h2{font-size:clamp(2.4rem,6vw,3.6rem);line-height:.9}
+.who .pos{font-weight:700;color:var(--orink);margin:6px 0 14px;font-size:1.05rem}
+.vit{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.vit div{background:var(--paper);padding:7px 10px}
+.vit dt{font-size:.68rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.vit dd{margin:1px 0 0;font-weight:700}
+.score{background:var(--navy);color:#fff;padding:16px;display:grid;gap:10px;text-align:center}
+.ofp{font:800 4.6rem/.9 var(--d)}
+.score small{display:block;font-size:.72rem;color:#BCD0E4;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.score .row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.score .row div{background:rgba(255,255,255,.08);padding:8px 4px}
+.score .row b{font:800 1.6rem/1 var(--d)}
+.proj{background:var(--or);padding:8px;font-weight:700;font-size:.9rem}
+.blk{padding:24px;border-bottom:1px solid var(--line)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.bh h3{font-size:1.6rem;color:var(--blue)}
+.bh span{font-size:.9rem;color:var(--soft)}
+.bh span b{font:800 1.4rem/1 var(--d);color:var(--ink)}
+.bio{font-size:1.04rem;max-width:72ch}
+.sum{background:var(--tile);border-left:6px solid var(--or);padding:16px 18px;font-size:1.04rem}
+.pstep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pstep div{border:1px solid var(--line);padding:8px 10px;font-size:.85rem;color:var(--soft)}
+.pstep div b{display:block;color:var(--ink);font:800 1.05rem/1.1 var(--d);text-transform:uppercase}
+.pstep div.on{background:var(--navy);border-color:var(--navy);color:#DCE6F0}.pstep div.on b{color:#fff}
+@media(max-width:560px){.pstep{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.tool{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;margin-bottom:8px}
+.gt{background:var(--tile);text-align:center;display:grid;grid-template-rows:auto 1fr}
+.gt i{font-style:normal;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;padding:4px 2px;letter-spacing:.03em}
+.gt b{font:800 2.4rem/1 var(--d);padding:4px 0}
+.gt.top b{color:var(--orink)}
+.gt.ne b{font-size:1.1rem;color:var(--soft);padding-top:14px}
+.cm{background:var(--tile);padding:8px 12px;font-size:.88rem;display:flex;flex-direction:column;justify-content:center}
+.cm strong{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.tot{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:8px 12px;font-weight:700;margin-top:4px}
+.tot b{font:800 1.3rem/1 var(--d)}
+.dev h4{font-size:1.2rem;margin-bottom:6px}
+.dev p+h5,.dev h5{font:700 .72rem/1 var(--b);text-transform:uppercase;letter-spacing:.1em;color:var(--orink);margin:10px 0 4px}
+.dev p{color:var(--soft)}
+.focus{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.focus span{background:var(--chip);color:var(--orink);font-weight:700;padding:5px 12px;border-radius:999px;font-size:.88rem}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.scale div{background:var(--tile);padding:8px;font-size:.8rem;color:var(--soft)}
+.scale b{display:block;font:800 1.4rem/1 var(--d);color:var(--ink)}
+@media(max-width:620px){.scale{grid-template-columns:1fr 1fr}}
+.sig{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 24px;font-size:.85rem;color:var(--soft)}
+.sig b{color:var(--ink)}
+.ph{color:var(--soft);font-style:italic}
+
+/* ---------- scout form ---------- */
+.form{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+@media(max-width:880px){.form{grid-template-columns:1fr}.side{order:-1;position:static!important}}
+.card{background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.card h3{font-size:1.5rem;display:flex;gap:10px;align-items:center}
+.card h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:1rem;flex:none}
+.card .hint{color:var(--soft);font-size:.9rem;margin:4px 0 14px}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--soft)}
+.wide{grid-column:1/-1}
+input,select,textarea{font-size:16px;background:var(--tile);border:1px solid var(--line);padding:10px 11px;width:100%;min-height:44px;font-weight:600}
+textarea{min-height:90px;font-weight:400;line-height:1.5;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.photo{display:flex;gap:14px;align-items:center}
+.photo .shot{width:84px;flex:none;border-width:2px}.photo .shot span{font-size:1.8rem}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--tile);padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gsec{margin-top:16px}
+.gsec h4{font-size:1.15rem;color:var(--blue);display:flex;justify-content:space-between}
+.gr{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.gr{grid-template-columns:1fr auto}.gr input{grid-column:1/-1}}
+.gr b{font-weight:700}
+.pick{display:flex;gap:4px}
+.pick button{width:44px;height:44px;border:1px solid var(--line);background:var(--tile);font:800 1.3rem/1 var(--d);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.gr input{min-height:44px;font-weight:400}
+.side{position:sticky;top:76px}
+.side .score{margin-bottom:12px}
+.chk{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line)}
+.chk li{padding:9px 12px;border-bottom:1px solid var(--line);font-size:.9rem;display:flex;gap:8px;color:var(--soft)}
+.chk li::before{content:"○";color:var(--soft)}
+.chk li.ok{color:var(--ink)}.chk li.ok::before{content:"✓";color:var(--blue);font-weight:800}
+.btn{display:block;width:100%;text-align:center;background:var(--or);color:#fff;border:0;padding:14px;font-weight:700;margin-top:12px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.saved{font-size:.8rem;color:var(--soft);text-align:center;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mock{max-width:1100px;margin:18px auto 0;padding:12px 16px;border-radius:10px;background:var(--chip);color:var(--ink);font-size:.95rem}
+.mock b{display:inline-block;margin-right:8px;font:800 .78rem/1 var(--b);text-transform:uppercase;letter-spacing:.1em;color:var(--orink)}
+.metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.metrics div{background:var(--tile);border-radius:8px;padding:8px 12px;text-align:center}
+.metrics b{display:block;font:800 1.35rem/1 var(--d)}.metrics small{font-size:.74rem;color:var(--soft)}
+.srcs{font-size:.8rem;color:var(--soft);margin-top:10px}.srcs a{color:var(--blue)}
+.draftflag{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:99px;background:var(--chip);color:var(--orink);font:700 .7rem/1.2 var(--b);text-transform:uppercase;letter-spacing:.08em;vertical-align:middle}
+body.ro #tR,body.ro #tF{display:none}
+.who{margin-left:auto;color:#C9D6E4;font-size:.85rem;display:flex;gap:10px;align-items:center}.who button{background:none;border:1px solid #5b7899;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer}
+.login{max-width:420px;margin:48px auto;display:grid;gap:12px}.login label,.f label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.login input,.f input,.f select{padding:11px 12px;border:1px solid var(--line);background:var(--tile);border-radius:0}
+.err{color:var(--orink);font-weight:700;min-height:1.2em}
+.list{max-width:1100px;margin:24px auto;padding:0 16px}.lh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.lh h2{font-size:2rem}
+.btn.sm{width:auto;display:inline-block;margin:0;padding:11px 18px}
+.rows{display:grid;gap:8px;margin-bottom:18px}.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.row b{font:800 1.25rem/1.1 var(--d);text-transform:uppercase}.row small{display:block;color:var(--soft)}.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.row .acts a,.row .acts button{font:700 .85rem/1 var(--b);padding:9px 12px;border:1px solid var(--blue);color:var(--blue);background:none;text-decoration:none;cursor:pointer}
+.st{display:inline-block;padding:3px 8px;border-radius:99px;font:700 .68rem/1.2 var(--b);text-transform:uppercase;letter-spacing:.08em;margin-left:6px;vertical-align:middle;background:var(--tile);color:var(--soft)}
+.st.published{background:#DDF3E4;color:#17663A}.st.review{background:var(--chip);color:var(--orink)}
+.acct summary{cursor:pointer;font-weight:700}.acct .f{display:grid;gap:10px;margin-top:12px;max-width:440px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row .acts{justify-content:flex-start}}
+</style>
+<script src="/players.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="drbg-logo" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="#0B0B0B"/>
+      <circle cx="100" cy="100" r="61" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <path id="arcTop" d="M 30 100 A 70 70 0 0 1 170 100" fill="none"/>
+      <path id="arcBot" d="M 12 100 A 88 88 0 0 0 188 100" fill="none"/>
+      <text font-family="'Source Sans 3',Arial,sans-serif" font-weight="900" font-size="25" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">DON REYNOLDS</textPath></text>
+      <text font-family="'Source Sans 3',Arial,sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BASEBALL GROUP</textPath></text>
+      <path d="M100 52 L148 100 L100 148 L52 100 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <circle cx="100" cy="100" r="25" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M86 80 Q97 100 86 120 M114 80 Q103 100 114 120" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+      <path d="M41 100 L48 93 L55 100 L48 107 Z M145 100 L152 93 L159 100 L152 107 Z" fill="#FFFFFF"/>
+    </symbol>
+
+</defs></svg>
+
+<header class="bar"><div class="in">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#drbg-logo"/></svg>
+  <b>DRBG</b>
+  <nav class="tabs" aria-label="View"><a href="/">DRBG home</a><a href="/#portal" id="tP">Player Portal</a><a href="#list" id="tL" hidden>Reports</a><a href="#report" id="tR">Preview report</a><a href="#form" id="tF">Scout portal</a></nav>
+  <span class="who" id="who" hidden></span>
+</div></header>
+
+<main id="vReport">
+  <p class="note" id="rNote">This is the report the scout portal is building. Edit anything in the scout portal and this page updates.</p>
+  <article class="sheet" id="sheet"></article>
+</main>
+
+<main id="vLogin" hidden>
+  <form class="login card" id="loginF">
+    <h3>Scout sign-in</h3>
+    <p class="hint">For DRBG scouts. Families can find published reports in the <a href="/#portal">Player Portal</a>.</p>
+    <label>Username<input id="lUser" autocomplete="username" required></label>
+    <label>Password<input id="lPw" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="err" id="lErr" role="alert"></p>
+  </form>
+</main>
+
+<main id="vList" hidden>
+  <div class="list">
+    <div class="lh"><h2>Reports</h2><button class="btn sm" type="button" id="newR">+ New report</button></div>
+    <div class="rows" id="rows"><p class="hint">Loading…</p></div>
+    <details class="card acct" id="pwBox"><summary>Change my password</summary>
+      <form id="pwF" class="f">
+        <label>Current password<input id="pwC" type="password" autocomplete="current-password" required></label>
+        <label>New password (10+ characters)<input id="pwN" type="password" autocomplete="new-password" minlength="10" required></label>
+        <button class="btn" type="submit">Update password</button><p class="err" id="pwErr" role="alert"></p>
+      </form></details>
+    <details class="card acct" id="scoutBox" hidden><summary>Scouts (admin)</summary>
+      <div id="scouts" class="hint"></div>
+      <form id="addF" class="f">
+        <label>Username<input id="aUser" required placeholder="lowercase, no spaces"></label>
+        <label>Full name<input id="aName" required></label>
+        <label>Role<select id="aRole"><option value="scout">Scout (drafts, submit for review)</option><option value="admin">Admin (review and publish)</option></select></label>
+        <label>Temporary password (10+ characters)<input id="aPw" minlength="10" required></label>
+        <button class="btn" type="submit">Add or update scout</button><p class="err" id="aErr" role="alert"></p>
+      </form></details>
+  </div>
+</main>
+
+<main id="vForm" hidden>
+  <p class="mock" id="mock"><b>Scout portal mock-up</b> In the live version scouts sign in and reports go to Don for review. Here, everything saves in this browser only.</p>
+  <p class="note">Fill in top to bottom. Only the player's name, position and grades are needed to make a report.</p>
+  <div class="form">
+    <form id="fm" autocomplete="off">
+      <section class="card"><h3><i>1</i>Player</h3><p class="hint">Who you saw and where.</p>
+        <div class="photo"><div class="shot" id="fShot"><span>?</span></div><label style="flex:1">Headshot (optional)<input type="file" id="photo" accept="image/*"></label></div>
+        <div class="f" style="margin-top:12px">
+          <label class="wide">Player name<input id="name" required></label>
+          <label>Position<input id="pos" placeholder="SS / 2B"></label>
+          <label>Number<input id="num"></label>
+          <label>Height<input id="ht" placeholder="5'10&quot;"></label>
+          <label>Weight<input id="wt" placeholder="175"></label>
+          <label>Bats<select id="bats"><option>Right</option><option>Left</option><option>Switch</option></select></label>
+          <label>Throws<select id="thr"><option>Right</option><option>Left</option></select></label>
+          <label>Grad year<input id="grad" inputmode="numeric"></label>
+          <label>High school<input id="hs"></label>
+          <label>Club / team<input id="team"></label>
+          <label>Hometown<input id="home"></label>
+          <label>College / commitment<input id="next"></label>
+          <label>Event<input id="ev"></label>
+          <label>Date seen<input id="date" type="date"></label>
+          <label>Evaluator<input id="scout"></label>
+        </div>
+      </section>
+      <section class="card"><h3><i>2</i>Bio</h3><p class="hint">Two or three sentences: background, profile, anything a family or coach should know first.</p>
+        <label>Bio<textarea id="bio"></textarea></label>
+      </section>
+      <section class="card"><h3><i>3</i>Grades</h3><p class="hint">Tap 1 to 5 for each tool. Tap again to clear (not evaluated). A short comment is optional.</p>
+        <div class="seg" id="kind"><button type="button" data-k="pos">Position player</button><button type="button" data-k="pit">Pitcher</button></div>
+        <div id="grades"></div>
+      </section>
+      <section class="card"><h3><i>4</i>Summary</h3><p class="hint">What you saw, who he is now, who he can be. Keep a positive, encouraging slant.</p>
+        <label>Summary / projectability<textarea id="sum"></textarea></label>
+        <p class="hint" style="margin:14px 0 6px">Present projection</p>
+        <div class="seg" id="projSeg"><button type="button" data-p="1">1 · Solid HS player</button><button type="button" data-p="2">2 · Beyond HS</button><button type="button" data-p="3">3 · Beyond college</button></div>
+      </section>
+      <section class="card"><h3><i>5</i>Development plan</h3><p class="hint">One line on what you see and one on what to work on, for each.</p>
+        <div class="f">
+          <label class="wide">Athleticism: what we see<textarea id="pD"></textarea></label>
+          <label class="wide">Athleticism: plan<textarea id="pP"></textarea></label>
+          <label class="wide">Baseball skills: what we see<textarea id="sD"></textarea></label>
+          <label class="wide">Baseball skills: plan<textarea id="sP"></textarea></label>
+          <label class="wide">Top skills to work on first (comma separated)<input id="focus" placeholder="Arm accuracy, right-side power"></label>
+        </div>
+      </section>
+    </form>
+    <aside class="side">
+      <div class="score" id="live"></div>
+      <ul class="chk" id="chk"></ul>
+      <a class="btn" href="#report" id="seeR">See the report</a>
+      <button type="button" class="btn" id="pubR" hidden>Publish to Player Portal</button>
+      <button type="button" class="btn ghost" id="subR" hidden>Send to Don for review</button>
+      <a class="btn ghost" href="#list" id="backL" hidden>Back to reports</a>
+      <button type="button" class="btn ghost" id="blank">Start a new player</button>
+      <button type="button" class="btn ghost" id="ex">Load the example</button>
+      <p class="saved" id="saved">Saved in this browser</p>
+    </aside>
+  </div>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LBL = ["","Below Average","Slightly Below Average","Average","Slightly Above Average","Above Average"];
+const PRO = ["","20–30","40","50","60","70–80"];
+const PROJ = [["Solid HS player","Projects as a solid high school player."],["Beyond HS","Chance to play beyond high school."],["Beyond college","Chance to play beyond college."]];
+const TOOLS = {
+  ath:["Feet","Hands","Reactions","Body Control","Strength","Physical Development"],
+  pos:["Fielding","Range","Running","Arm Strength","Arm Accuracy","Hitting","Power"],
+  pit:["Arm Action","Throwing Effort","Arm Strength","Delivery","Control","Fastball","Off Speed"]};
+const FIELDS = ["name","pos","num","ht","wt","bats","thr","grad","hs","team","home","next","ev","date","scout","bio","sum","pD","pP","sD","sP","focus"];
+const EX = {kind:"pos", proj:3, photo:"",
+  name:"Jet Berry", pos:"SS / 2B", num:"5", ht:"5'10\"", wt:"175", bats:"Switch", thr:"Right", grad:"2026", hs:"Queen Creek HS", team:"CBA Marucci", home:"Queen Creek, AZ", next:"Arizona State", ev:"Fall Top Prospects Showcase", date:"2026-09-27", scout:"Scout code DR",
+  bio:"Switch-hitting middle infielder with the actions to stay at shortstop. Has grown from 5'6\" and 135 lb in our first look in 2021 to 5'10\" and 175 lb. Plus runner with 6.41 sixty times at showcases. Hit .441 with 26 steals as a senior and is now a freshman infielder at Arizona State.",
+  sum:"Developing into a true shortstop with speed and explosiveness on the bases and in the field. His bat plays up, and his approach and aggressiveness will carry him beyond the next level. Quick hands and feet, a quick release and a strong arm. Confidence and awareness far beyond his age, with great makeup: grounded, focused and coachable. A player with a plus future.",
+  pD:"Quick-reacting middle infielder with a well-proportioned frame, big hands and a quick first step. Reactions and agility well beyond his age group.",
+  pP:"Stay long and loose and protect the natural movement he already brings. Off-season functional strength, agility and conditioning focused on movement and core strength.",
+  sD:"Plus arm, quick and sure hands, and smooth, consistent glove work at shortstop. Lead-off hitter with above-average bat-to-ball skill and situational awareness. Above-average runner and base stealer.",
+  sP:"Leave his quickness and aggressive approach alone. Keep the line-drive, gap-to-gap focus while power comes with strength. On defense, keep changes to a minimum and work on adjusting to game speed.",
+  focus:"Arm accuracy, Right-side power, Functional strength",
+  g:{"Feet":[5,"Quick, light feet with a fast first step. Gets into throwing position without wasted steps."],"Hands":[5,"Soft, sure hands. Good glove control, quick and clean on the exchange."],"Reactions":[5,"Reactions and agility well beyond his age group."],"Body Control":[5,"Charges, goes in the hole and up the middle under control."],"Strength":[4,"Added real muscle since 2021. Strong, lean middle-infield build."],"Physical Development":[5,"Has grown into a prototypical young shortstop body."],
+     "Fielding":[5,"Natural, smooth and consistent with the glove. Flashes next-level defense."],"Range":[5,"Gets to balls in the hole and up the middle."],"Running":[5,"6.41 sixty and 26 steals in 33 senior games."],"Arm Strength":[5,"89 mph across the infield. Our 2022 call for a plus arm came true."],"Arm Accuracy":[4,"Accurate on routine plays. Can rush throws trying to force the action."],"Hitting":[5,"Above-average bat-to-ball skill from both sides. Profiles as a lead-off hitter."],"Power":[4,"Gap-to-gap power now, with pull-side pop from the left side."]}};
+const blank = () => ({kind:"pos", proj:null, photo:"", bats:"Right", thr:"Right", g:{}});
+let D, RO = null;
+const pid = new URLSearchParams(location.search).get("p");
+if (pid && window.DRBG_PLAYERS && DRBG_PLAYERS[pid]) { RO = DRBG_PLAYERS[pid]; D = RO; document.body.classList.add("ro"); document.title = RO.name + " · DRBG Player Report"; }
+if (!D) { try { D = JSON.parse(localStorage.getItem("drbg-final") || "null"); } catch {} }
+if (!D) D = structuredClone(EX);
+let LIVE = false, ME = null, CUR = null, saveT = null;
+const api = async (path, opt = {}) => {
+  const r = await fetch("/api" + path, {method: opt.method || "GET", headers: {"content-type": "application/json"}, credentials: "same-origin", body: opt.body ? JSON.stringify(opt.body) : undefined});
+  let j = null; try { j = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error((j && j.error) || "Something went wrong"); e.status = r.status; throw e; }
+  return j;
+};
+const save = () => {
+  if (LIVE && CUR) {
+    $("#saved").textContent = "Saving…"; clearTimeout(saveT);
+    saveT = setTimeout(async () => { try { await api("/reports/" + CUR.id, {method: "PUT", body: {data: D}}); $("#saved").textContent = "Saved"; } catch (e) { $("#saved").textContent = "Not saved: " + e.message; } }, 700);
+    return;
+  }
+  try { localStorage.setItem("drbg-final", JSON.stringify(D)); $("#saved").textContent = "Saved in this browser"; } catch { $("#saved").textContent = "This browser can't save. Keep the page open."; }
+};
+
+const calc = () => {
+  const sec = k => { const v = TOOLS[k].map(t => (D.g[t] || [])[0]).filter(Boolean); const tot = v.reduce((a,b) => a + b, 0); return {n:v.length, tot, avg: v.length ? tot / v.length : null}; };
+  const a = sec("ath"), b = sec(D.kind), n = a.n + b.n, tot = a.tot + b.tot;
+  return {a, b, n, tot, avg: n ? tot / n : null};
+};
+const f2 = x => x == null ? "–" : x.toFixed(2);
+const initials = n => (n || "?").split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+const shot = () => D.photo ? `<img src="${esc(D.photo)}" alt="Headshot of ${esc(D.name)}">` : `<span>${esc(initials(D.name))}</span><em>Headshot</em>`;
+const fmtDate = v => { if (!v) return ""; const [y,m,d] = v.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"}); };
+const ph = (v, t) => v ? esc(v) : `<span class="ph">${t}</span>`;
+
+function scoreCard(c){
+  return `<div><div class="ofp">${c.avg ? Math.round(c.avg) : "–"}</div><small>Overall future potential</small></div>
+    <div class="row"><div><b>${f2(c.avg)}</b><small>Overall avg</small></div><div><b>${c.tot}</b><small>${c.n} tools</small></div></div>
+    <div class="row"><div><b>${f2(c.a.avg)}</b><small>Athletic</small></div><div><b>${f2(c.b.avg)}</b><small>${D.kind === "pit" ? "Pitching" : "Baseball"}</small></div></div>
+    ${D.proj ? `<div class="proj">Projection ${D.proj} · ${PROJ[D.proj - 1][0]}</div>` : ""}`;
+}
+function toolBlock(k, title, c){
+  return `<div><div class="bh"><h3>${title}</h3><span>Total <b>${c.tot}</b> · Avg <b>${f2(c.avg)}</b></span></div>
+    ${TOOLS[k].map(t => { const [g, cm] = D.g[t] || []; return `<div class="tool"><div class="gt ${g ? (g === 5 ? "top" : "") : "ne"}"><i>${esc(t)}</i><b>${g || "NE"}</b></div>
+      <div class="cm"><strong>${g ? `${g} · ${LBL[g]} · ≈${PRO[g]} pro` : "Not evaluated"}</strong>${cm ? esc(cm) : ""}</div></div>`; }).join("")}</div>`;
+}
+function renderReport(){
+  const c = calc();
+  const vit = [["Number",D.num],["Height",D.ht],["Weight",D.wt ? D.wt + " lb" : ""],["Bats / Throws",[D.bats,D.thr].filter(Boolean).join(" / ")],["Grad year",D.grad],["High school",D.hs],["Club / team",D.team],["Hometown",D.home],["College",D.next]].filter(x => x[1]);
+  const focus = (D.focus || "").split(",").map(s => s.trim()).filter(Boolean);
+  $("#sheet").innerHTML = `
+  <div class="top"><div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#drbg-logo"/></svg><div><h1>Player Evaluation Report</h1><small>Don Reynolds Baseball Group · Identify · Educate · Encourage</small></div></div>
+    <div class="ev"><b>${ph(D.ev, "Event")}</b>${ph(fmtDate(D.date), "Date seen")}</div></div>
+  <section class="id">
+    <div class="shot">${shot()}</div>
+    <div class="who"><h2>${ph(D.name, "Player name")}</h2><p class="pos">${[D.pos, D.kind === "pit" ? "Pitcher" : ""].filter(Boolean).map(esc).join(" · ") || '<span class="ph">Position</span>'}</p>
+      <dl class="vit">${vit.map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+    <div class="score">${scoreCard(c)}</div>
+  </section>
+  <section class="blk"><div class="bh"><h3>Bio</h3>${D.draft ? '<span class="draftflag">Draft grades</span>' : ""}</div><p class="bio">${ph(D.bio, "Add a short bio in the scout portal.")}</p>${(D.metrics || []).length ? `<div class="metrics">${D.metrics.map(([v,u,l]) => `<div><b>${esc(v)}${u ? ` <small>${esc(u)}</small>` : ""}</b><small>${esc(l)}</small></div>`).join("")}</div>` : ""}</section>
+  <section class="blk"><div class="bh"><h3>Summary and projection</h3></div>
+    <p class="sum">${ph(D.sum, "Add the summary in the scout portal.")}</p>
+    <div class="pstep">${PROJ.map(([h,t],i) => `<div class="${D.proj === i + 1 ? "on" : ""}"><b>${i + 1} · ${h}</b>${t}</div>`).join("")}</div></section>
+  <section class="blk two">${toolBlock("ath", "Athletic skills", c.a)}${toolBlock(D.kind, D.kind === "pit" ? "Pitching skills" : "Baseball skills", c.b)}</section>
+  ${RO && !(D.pD || D.pP || D.sD || D.sP || D.focus) ? "" : `<section class="blk"><div class="bh"><h3>Development plan</h3></div>
+    <div class="two dev">
+      <div><h4>Athleticism</h4><h5>What we see</h5><p>${ph(D.pD, "Not filled in")}</p><h5>Plan</h5><p>${ph(D.pP, "Not filled in")}</p></div>
+      <div><h4>Baseball skills</h4><h5>What we see</h5><p>${ph(D.sD, "Not filled in")}</p><h5>Plan</h5><p>${ph(D.sP, "Not filled in")}</p></div>
+    </div>
+    ${focus.length ? `<h5 style="font:700 .72rem/1 var(--b);text-transform:uppercase;letter-spacing:.1em;color:var(--orink);margin:18px 0 6px">Work on first</h5><div class="focus">${focus.map(f => `<span>${esc(f)}</span>`).join("")}</div>` : ""}</section>`}
+  <section class="blk"><div class="bh"><h3>Grading scale</h3><span>Overall average = all graded tools ÷ tools graded. OFP = rounded.</span></div>
+    <div class="scale">${[5,4,3,2,1].map(n => `<div><b>${n}</b>${LBL[n]}<br>≈${PRO[n]} pro</div>`).join("")}</div></section>
+  <div class="sig"><span>Evaluator: <b>${ph(D.scout, "Name")}</b></span><span>Reviewed by: <b>Don Reynolds</b></span><span>© DRBG · Independent player evaluation</span></div>${RO && (RO.note || RO.sources) ? `<p class="srcs">${esc(RO.note)} ${RO.sources}</p>` : ""}`;
+}
+
+/* form */
+function renderGrades(){
+  $("#kind").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === D.kind));
+  const c = calc();
+  const sec = (k, title, s) => `<div class="gsec"><h4><span>${title}</span><span>${f2(s.avg)}</span></h4>${TOOLS[k].map(t => { const [g, cm] = D.g[t] || [];
+    return `<div class="gr"><b>${esc(t)}</b><div class="pick" role="group" aria-label="${esc(t)} grade">${[1,2,3,4,5].map(n => `<button type="button" data-t="${esc(t)}" data-n="${n}" aria-pressed="${g === n}" title="${LBL[n]}">${n}</button>`).join("")}</div>
+      <input data-c="${esc(t)}" id="c-${t.replace(/\W/g,"")}" value="${esc(cm || "")}" placeholder="Comment (optional)" aria-label="${esc(t)} comment"></div>`; }).join("")}</div>`;
+  $("#grades").innerHTML = sec("ath", "Athletic skills", c.a) + sec(D.kind, D.kind === "pit" ? "Pitching skills" : "Baseball skills", c.b);
+}
+function renderSide(){
+  const c = calc(), total = TOOLS.ath.length + TOOLS[D.kind].length;
+  $("#live").innerHTML = scoreCard(c);
+  const items = [["Name and position", D.name && D.pos], ["Vitals (height, weight)", D.ht && D.wt], ["Event and date", D.ev && D.date], ["Bio", D.bio], [`Grades (${c.n} of ${total})`, c.n >= total], ["Summary", D.sum], ["Projection", D.proj], ["Development plan", D.pP || D.sP], ["Headshot (optional)", D.photo]];
+  $("#chk").innerHTML = items.map(([t, ok]) => `<li class="${ok ? "ok" : ""}">${t}</li>`).join("");
+  $("#projSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.p === D.proj));
+  $("#fShot").innerHTML = shot();
+}
+function fillForm(){ FIELDS.forEach(k => { const e = $("#" + k); if (e) e.value = D[k] || (e.tagName === "SELECT" ? e.options[0].value : ""); }); renderGrades(); renderSide(); }
+
+$("#fm").addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.c){ const g = D.g[t.dataset.c] || [null, ""]; g[1] = t.value; D.g[t.dataset.c] = g; }
+  else if (FIELDS.includes(t.id)) D[t.id] = t.value;
+  else return;
+  save(); renderSide();
+});
+$("#fm").addEventListener("submit", e => e.preventDefault());
+$("#grades").addEventListener("click", e => {
+  const b = e.target.closest("[data-n]"); if (!b) return;
+  const t = b.dataset.t, n = +b.dataset.n, g = D.g[t] || [null, ""];
+  g[0] = g[0] === n ? null : n; D.g[t] = g; save();
+  const el = document.activeElement?.closest?.("[data-n]") ? `[data-t="${CSS.escape(t)}"][data-n="${n}"]` : null;
+  renderGrades(); renderSide(); if (el) $(el)?.focus();
+});
+$("#kind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b){ D.kind = b.dataset.k; save(); renderGrades(); renderSide(); } });
+$("#projSeg").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b){ D.proj = D.proj === +b.dataset.p ? null : +b.dataset.p; save(); renderSide(); } });
+$("#photo").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(), r = new FileReader();
+  r.onload = () => { img.onload = () => { const c = document.createElement("canvas"), w = 400, h = 500, s = Math.max(w / img.width, h / img.height);
+    c.width = w; c.height = h; c.getContext("2d").drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
+    D.photo = c.toDataURL("image/jpeg", .82); save(); renderSide(); }; img.src = r.result; };
+  r.readAsDataURL(f);
+});
+let armed = null;
+$("#blank").addEventListener("click", e => {
+  if (armed !== "blank"){ armed = "blank"; e.target.textContent = "Tap again to clear this player"; setTimeout(() => { armed = null; e.target.textContent = "Start a new player"; }, 3000); return; }
+  armed = null; e.target.textContent = "Start a new player"; D = blank(); save(); fillForm(); window.scrollTo(0,0);
+});
+$("#ex").addEventListener("click", () => { D = structuredClone(EX); save(); fillForm(); });
+
+function route(){
+  if (LIVE) return liveRoute();
+  const f = !RO && location.hash === "#form";
+  if (RO) { $("#rNote").hidden = true; renderReport(); return; }
+  $("#vForm").hidden = !f; $("#vReport").hidden = f;
+  $("#tF").classList.toggle("on", f); $("#tR").classList.toggle("on", !f);
+  if (f) fillForm(); else renderReport();
+  window.scrollTo(0,0);
+}
+/* ---------- live scout portal (signed-in scouts, saved on the server) ---------- */
+const views = v => ["vLogin","vList","vForm","vReport"].forEach(id => $("#" + id).hidden = id !== v);
+const when = iso => iso ? new Date(iso).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
+const STL = {draft:"Draft", review:"Waiting for review", published:"Published"};
+async function loadCur(id){
+  if (CUR && CUR.id === id) return true;
+  try { const r = await api("/reports/" + id); CUR = r; D = r.data; D.g = D.g || {}; return true; }
+  catch (e) { alert(e.message); location.hash = "#list"; return false; }
+}
+function liveChrome(){
+  $("#who").hidden = !ME; $("#tL").hidden = !ME;
+  if (ME) $("#who").innerHTML = `<span>${esc(ME.name)} · ${ME.role === "admin" ? "Admin" : "Scout"}</span><button type="button" id="out">Sign out</button>`;
+  $("#mock").hidden = true; $("#blank").hidden = true; $("#ex").hidden = true;
+}
+async function renderList(){
+  views("vList");
+  $("#scoutBox").hidden = ME.role !== "admin";
+  try {
+    const list = await api("/reports");
+    $("#rows").innerHTML = list.length ? list.map(r => `<div class="row"><div><b>${esc(r.name || "Untitled player")}</b><span class="st ${r.status}">${STL[r.status] || r.status}</span>
+      <small>${esc([r.pos, r.kind === "pit" ? "Pitcher" : "", r.authorName ? "by " + r.authorName : "", "updated " + when(r.updated)].filter(Boolean).join(" · "))}</small></div>
+      <div class="acts"><a href="#edit/${r.id}">Edit</a><a href="#preview/${r.id}">Preview</a>
+      ${r.status === "published" ? `<a href="/report/?p=${r.id}" target="_blank" rel="noopener">Public page</a>` : ""}
+      ${ME.role === "admin" ? (r.status === "published" ? `<button data-a="unpublish" data-id="${r.id}">Unpublish</button>` : `<button data-a="publish" data-id="${r.id}">Publish</button>`) : ""}
+      ${(ME.role === "admin" || r.status === "draft") ? `<button data-a="delete" data-id="${r.id}">Delete</button>` : ""}</div></div>`).join("")
+      : `<p class="hint">No reports yet. Tap “+ New report” to start one.</p>`;
+  } catch (e) { $("#rows").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  if (ME.role === "admin") { try { const us = await api("/users"); $("#scouts").innerHTML = "Current scouts: " + us.map(u => `${esc(u.name)} (${esc(u.user)}, ${u.role}${u.disabled ? ", off" : ""})`).join(", "); } catch {} }
+}
+function sideButtons(){
+  const admin = ME.role === "admin", st = CUR.status;
+  $("#pubR").hidden = !admin; $("#pubR").textContent = st === "published" ? "Published · Update is live" : "Publish to Player Portal";
+  $("#subR").hidden = admin || st !== "draft"; $("#backL").hidden = false;
+  $("#seeR").href = "#preview/" + CUR.id;
+  $("#tR").href = "#preview/" + CUR.id; $("#tF").href = "#edit/" + CUR.id;
+}
+async function liveRoute(){
+  liveChrome();
+  const h = location.hash.slice(1);
+  ["tL","tR","tF"].forEach(t => $("#" + t).classList.remove("on"));
+  if (!ME){ views("vLogin"); $("#tR").hidden = $("#tF").hidden = true; return; }
+  const [v, id] = h.split("/");
+  if ((v === "edit" || v === "preview") && id){
+    if (!(await loadCur(id))) return;
+    $("#tR").hidden = $("#tF").hidden = false; sideButtons();
+    if (v === "edit"){ views("vForm"); $("#tF").classList.add("on"); $("#saved").textContent = "Saves automatically"; fillForm(); }
+    else { views("vReport"); $("#tR").classList.add("on"); $("#rNote").textContent = `${STL[CUR.status]} · this is how the report will look in the Player Portal.`; renderReport(); }
+  } else { CUR = null; $("#tR").hidden = $("#tF").hidden = true; $("#tL").classList.add("on"); await renderList(); }
+  window.scrollTo(0,0);
+}
+document.addEventListener("click", async e => {
+  if (e.target.id === "out"){ await api("/logout", {method:"POST"}).catch(() => {}); ME = null; location.hash = "#login"; liveRoute(); return; }
+  const b = e.target.closest("[data-a]"); if (!b || !LIVE) return;
+  const {a, id} = b.dataset;
+  if (a === "delete" && !confirm("Delete this report? This can't be undone.")) return;
+  try { if (a === "delete") await api("/reports/" + id, {method:"DELETE"}); else await api(`/reports/${id}/${a}`, {method:"POST"}); renderList(); } catch (err) { alert(err.message); }
+});
+$("#newR").addEventListener("click", async () => {
+  try { const r = await api("/reports", {method:"POST", body:{data:{kind:"pos", bats:"Right", thr:"Right", scout: ME.name, g:{}}}}); CUR = r; D = r.data; location.hash = "#edit/" + r.id; } catch (e) { alert(e.message); }
+});
+$("#pubR").addEventListener("click", async () => {
+  try { clearTimeout(saveT); await api("/reports/" + CUR.id, {method:"PUT", body:{data:D}}); const r = await api(`/reports/${CUR.id}/publish`, {method:"POST"}); CUR.status = r.status; if (r.id !== CUR.id) { CUR.id = r.id; history.replaceState(null, "", "#edit/" + r.id); } sideButtons(); $("#saved").innerHTML = `Published. <a href="/report/?p=${CUR.id}" target="_blank" rel="noopener">Open public page</a>`; } catch (e) { alert(e.message); }
+});
+$("#subR").addEventListener("click", async () => {
+  try { clearTimeout(saveT); await api("/reports/" + CUR.id, {method:"PUT", body:{data:D}}); const r = await api(`/reports/${CUR.id}/submit`, {method:"POST"}); CUR.status = r.status; sideButtons(); $("#saved").textContent = "Sent to Don for review"; } catch (e) { alert(e.message); }
+});
+$("#loginF").addEventListener("submit", async e => {
+  e.preventDefault(); $("#lErr").textContent = "";
+  try { ME = await api("/login", {method:"POST", body:{user:$("#lUser").value, password:$("#lPw").value}}); $("#lPw").value = ""; location.hash = "#list"; liveRoute(); }
+  catch (err) { $("#lErr").textContent = err.message; }
+});
+$("#pwF").addEventListener("submit", async e => {
+  e.preventDefault(); $("#pwErr").textContent = "";
+  try { await api("/password", {method:"POST", body:{current:$("#pwC").value, next:$("#pwN").value}}); $("#pwErr").textContent = "Password updated."; e.target.reset(); } catch (err) { $("#pwErr").textContent = err.message; }
+});
+$("#addF").addEventListener("submit", async e => {
+  e.preventDefault(); $("#aErr").textContent = "";
+  try { await api("/users", {method:"POST", body:{user:$("#aUser").value, name:$("#aName").value, role:$("#aRole").value, password:$("#aPw").value}}); $("#aErr").textContent = "Saved. Share the username and temporary password with them."; e.target.reset(); renderList(); } catch (err) { $("#aErr").textContent = err.message; }
+});
+
+addEventListener("hashchange", route);
+(async () => {
+  if (RO) return route();
+  if (pid && !RO) {
+    try { const r = await fetch("/api/public/players/" + encodeURIComponent(pid)); if (r.ok) { RO = await r.json(); D = RO; document.body.classList.add("ro"); document.title = RO.name + " · DRBG Player Report"; return route(); } } catch {}
+  }
+  try {
+    const r = await fetch("/api/me", {credentials:"same-origin"});
+    if (r.ok) { LIVE = true; ME = await r.json(); }
+    else if (r.status === 401 && (r.headers.get("content-type") || "").includes("json")) { LIVE = true; ME = null; }
+  } catch {}
+  if (LIVE && !/^#(list|login|edit|preview)/.test(location.hash)) history.replaceState(null, "", "#list");
+  route();
+})();
+
+}
+</script>
+</body>
+</html>
