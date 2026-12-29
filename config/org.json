@@ -1,0 +1,129 @@
+{
+  "id": "drbg",
+
+  "org": {
+    "name": "Don Reynolds Baseball Group",
+    "shortName": "DRBG",
+    "legalName": "Don Reynolds Professional Baseball Group",
+    "tagline": "Identify · Educate · Encourage",
+    "description": "Independent player evaluations, scouting and development from former MLB professionals.",
+    "siteUrl": "https://drbg-reports.netlify.app",
+    "contactEmail": "don.reynolds.rpbg@gmail.com",
+    "footerNote": "Independent of Triple Crown Sports.",
+    "copyright": "© 2021–2026 DRBG. All rights reserved.",
+    "reportCredit": "© DRBG · Independent player evaluation"
+  },
+
+  "brand": {
+    "logo": "/brand/logo.svg",
+    "fonts": {
+      "display": "\"Barlow Condensed\",\"Arial Narrow\",\"Helvetica Neue\",Arial,sans-serif",
+      "body": "\"Source Sans 3\",\"Source Sans Pro\",\"Helvetica Neue\",Arial,sans-serif",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Source+Sans+3:wght@400;600;700;900&display=swap"
+    },
+    "colors": {
+      "light": {
+        "page": "#F3F2EE",
+        "primary": "#2C6498",
+        "deep": "#173C62",
+        "deep2": "#1F4D7C",
+        "onDeepSoft": "#BCD0E4",
+        "accent": "#E0653A",
+        "accentInk": "#B9471F",
+        "accentSoft": "#FCE6DD"
+      },
+      "dark": {
+        "page": "#0C1520",
+        "primary": "#6EA6DD",
+        "deep": "#0F2840",
+        "deep2": "#163757",
+        "onDeepSoft": "#A9C0D8",
+        "accent": "#F0794C",
+        "accentInk": "#F59A76",
+        "accentSoft": "#3A2219"
+      }
+    }
+  },
+
+  "people": {
+    "reviewer": "Don Reynolds",
+    "reviewerShort": "Don",
+    "scoutWord": "scout",
+    "familyPortalName": "Player Portal",
+    "scoutPortalName": "Scout Portal"
+  },
+
+  "grading": {
+    "scale": [
+      { "value": 1, "label": "Below Average", "equivalent": "20–30" },
+      { "value": 2, "label": "Slightly Below Average", "equivalent": "40" },
+      { "value": 3, "label": "Average", "equivalent": "50" },
+      { "value": 4, "label": "Slightly Above Average", "equivalent": "60" },
+      { "value": 5, "label": "Above Average", "equivalent": "70–80" }
+    ],
+    "equivalentSuffix": "pro",
+    "notEvaluated": { "short": "NE", "label": "Not evaluated" },
+    "overallLabel": "Overall future potential",
+    "overallShort": "OFP",
+    "overallRoundTo": 1,
+    "formula": "Overall average = all graded tools ÷ tools graded. OFP = rounded."
+  },
+
+  "projection": {
+    "label": "Present projection",
+    "levels": [
+      { "short": "Solid HS player", "text": "Projects as a solid high school player." },
+      { "short": "Beyond HS", "text": "Chance to play beyond high school." },
+      { "short": "Beyond college", "text": "Chance to play beyond college." }
+    ]
+  },
+
+  "sections": {
+    "ath": { "title": "Athletic skills", "short": "Athletic", "tools": ["Feet", "Hands", "Reactions", "Body Control", "Strength", "Physical Development"] },
+    "pos": { "title": "Baseball skills", "short": "Baseball", "tools": ["Fielding", "Range", "Running", "Arm Strength", "Arm Accuracy", "Hitting", "Power"] },
+    "pit": { "title": "Pitching skills", "short": "Pitching", "tools": ["Arm Action", "Throwing Effort", "Arm Strength", "Delivery", "Control", "Fastball", "Off Speed"] }
+  },
+
+  "templates": [
+    { "id": "pos", "label": "Position player", "group": "Position players", "tag": "", "sections": ["ath", "pos"] },
+    { "id": "pit", "label": "Pitcher", "group": "Pitchers", "tag": "Pitcher", "sections": ["ath", "pit"] }
+  ],
+
+  "profile": {
+    "fields": [
+      { "key": "name", "label": "Player name", "wide": true, "required": true },
+      { "key": "pos", "label": "Position", "placeholder": "SS / 2B", "required": true },
+      { "key": "num", "label": "Number", "report": "Number" },
+      { "key": "ht", "label": "Height", "placeholder": "5'10\"", "report": "Height" },
+      { "key": "wt", "label": "Weight", "placeholder": "175", "report": "Weight", "suffix": " lb" },
+      { "key": "bats", "label": "Bats", "options": ["Right", "Left", "Switch"] },
+      { "key": "thr", "label": "Throws", "options": ["Right", "Left"] },
+      { "key": "grad", "label": "Grad year", "numeric": true, "report": "Grad year" },
+      { "key": "hs", "label": "High school", "report": "High school" },
+      { "key": "team", "label": "Club / team", "report": "Club / team" },
+      { "key": "home", "label": "Hometown", "report": "Hometown" },
+      { "key": "next", "label": "College / commitment", "report": "College" },
+      { "key": "ev", "label": "Event" },
+      { "key": "date", "label": "Date seen", "type": "date" },
+      { "key": "scout", "label": "Evaluator" }
+    ],
+    "combined": [
+      { "label": "Bats / Throws", "keys": ["bats", "thr"], "after": "wt" }
+    ]
+  },
+
+  "plan": {
+    "areas": [
+      { "title": "Athleticism", "see": "pD", "plan": "pP" },
+      { "title": "Baseball skills", "see": "sD", "plan": "sP" }
+    ],
+    "focusLabel": "Top skills to work on first (comma separated)",
+    "focusPlaceholder": "Arm accuracy, right-side power"
+  },
+
+  "text": {
+    "reportTitle": "Player Evaluation Report",
+    "bioHint": "Two or three sentences: background, profile, anything a family or coach should know first.",
+    "summaryHint": "What you saw, who he is now, who he can be. Keep a positive, encouraging slant."
+  }
+}

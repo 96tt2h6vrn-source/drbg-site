@@ -11,28 +11,26 @@
 <title>Don Reynolds Baseball Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<!-- brand.css and org.js are generated from config/org.json by scripts/build.mjs -->
+<link rel="stylesheet" href="/brand.css">
+<script src="/org.js"></script>
 <style>
 /* Layout: a one-page club site. Deep-navy "dugout" hero cut by the DRBG cover chevron, then off-white
    sections that alternate with navy bands. The live sample report (radar + tool grades) is the centrepiece. */
 :root{
-  --bg:#F3F2EE; --surface:#FFFFFF; --surface-2:#E7E9EC; --ink:#11161D; --ink-soft:#4B5563; --line:#D5DAE1;
-  --navy:#2C6498; --band:#173C62; --band-2:#1F4D7C; --orange:#E0653A; --orange-ink:#B9471F;
-  --on-band:#FFFFFF; --on-band-soft:#BCD0E4; --chip:#FCE6DD;
+  --bg:var(--brand-page); --surface:#FFFFFF; --surface-2:#E7E9EC; --ink:#11161D; --ink-soft:#4B5563; --line:#D5DAE1;
+  --navy:var(--brand-primary); --band:var(--brand-deep); --band-2:var(--brand-deep-2); --orange:var(--brand-accent); --orange-ink:var(--brand-accent-ink);
+  --on-band:#FFFFFF; --on-band-soft:var(--brand-on-deep-soft); --chip:var(--brand-accent-soft);
   --shadow:0 1px 2px rgba(17,22,29,.06),0 12px 32px rgba(23,60,98,.10);
-  --f-display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,sans-serif;
+  --f-display:var(--brand-font-display);
+  --f-body:var(--brand-font-body);
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0C1520; --surface:#132131; --surface-2:#1A2B3F; --ink:#E9EEF4; --ink-soft:#A2AFBF; --line:#24364B;
-  --navy:#6EA6DD; --band:#0F2840; --band-2:#163757; --orange:#F0794C; --orange-ink:#F59A76;
-  --on-band:#FFFFFF; --on-band-soft:#A9C0D8; --chip:#3A2219;
+  --surface:#132131; --surface-2:#1A2B3F; --ink:#E9EEF4; --ink-soft:#A2AFBF; --line:#24364B;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0C1520; --surface:#132131; --surface-2:#1A2B3F; --ink:#E9EEF4; --ink-soft:#A2AFBF; --line:#24364B;
-  --navy:#6EA6DD; --band:#0F2840; --band-2:#163757; --orange:#F0794C; --orange-ink:#F59A76;
-  --on-band:#FFFFFF; --on-band-soft:#A9C0D8; --chip:#3A2219;
+  --surface:#132131; --surface-2:#1A2B3F; --ink:#E9EEF4; --ink-soft:#A2AFBF; --line:#24364B;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -806,27 +804,15 @@ footer .brand small{color:var(--ink-soft)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="drbg-logo" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="98" fill="#0B0B0B"/>
-      <circle cx="100" cy="100" r="61" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-      <path id="arcTop" d="M 30 100 A 70 70 0 0 1 170 100" fill="none"/>
-      <path id="arcBot" d="M 12 100 A 88 88 0 0 0 188 100" fill="none"/>
-      <text font-family="'Source Sans 3',Arial,sans-serif" font-weight="900" font-size="25" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">DON REYNOLDS</textPath></text>
-      <text font-family="'Source Sans 3',Arial,sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BASEBALL GROUP</textPath></text>
-      <path d="M100 52 L148 100 L100 148 L52 100 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-      <circle cx="100" cy="100" r="25" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-      <path d="M86 80 Q97 100 86 120 M114 80 Q103 100 114 120" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-      <path d="M41 100 L48 93 L55 100 L48 107 Z M145 100 L152 93 L159 100 L152 107 Z" fill="#FFFFFF"/>
-    </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Don Reynolds Baseball Group, home">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#drbg-logo"/></svg>
-      <span><b>DRBG</b><small>Don Reynolds Baseball Group</small></span>
+    <a class="brand" href="#top" aria-label="Don Reynolds Baseball Group, home" data-org-attr="aria-label=org.name">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#org-logo"/></svg>
+      <span><b data-org="org.shortName">DRBG</b><small data-org="org.name">Don Reynolds Baseball Group</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span></button>
     <nav class="links" id="links" aria-label="Main">
@@ -1384,9 +1370,9 @@ footer .brand small{color:var(--ink-soft)}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#drbg-logo"/></svg><span><b>DRBG</b><small>Don Reynolds Professional Baseball Group</small></span></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#org-logo"/></svg><span><b data-org="org.shortName">DRBG</b><small data-org="org.legalName">Don Reynolds Professional Baseball Group</small></span></a>
     <div class="foot-links"><a href="#portal">Player Portal</a><a href="/report/">Scout Portal</a></div>
-    <span>Independent of Triple Crown Sports. © 2021–2026 DRBG. All rights reserved.</span>
+    <span><span data-org="org.footerNote">Independent of Triple Crown Sports.</span> <span data-org="org.copyright">© 2021–2026 DRBG. All rights reserved.</span></span>
   </div>
 </footer>
 
@@ -1637,13 +1623,15 @@ renderPortal();
   try {
     const res = await fetch("/api/public/players", {headers:{accept:"application/json"}});
     if (!res.ok) return;
-    const T = {ath:["Feet","Hands","Reactions","Body Control","Strength","Physical Development"],pos:["Fielding","Range","Running","Arm Strength","Arm Accuracy","Hitting","Power"],pit:["Arm Action","Throwing Effort","Arm Strength","Delivery","Control","Fastball","Off Speed"]};
+    // Tools, sections and templates come from the org config (window.ORG).
+    const O = window.ORG, tpl = k => O.templates.find(t => t.id === k) || O.templates[0];
     const avg = v => v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length*100)/100 : 0;
+    const gradesOf = (d, sec) => O.sections[sec].tools.map(t => (d.g?.[t]||[])[0]).filter(v => v != null && v !== "");
     const add = (await res.json()).map(d => {
-      const a = T.ath.map(t => (d.g?.[t]||[])[0]).filter(Boolean), b = T[d.kind === "pit" ? "pit" : "pos"].map(t => (d.g?.[t]||[])[0]).filter(Boolean);
+      const secIds = tpl(d.kind).sections, per = secIds.map(k => gradesOf(d, k));
       const dt = d.date ? new Date(d.date + "T12:00") : new Date(d.published);
-      return {id:d.id, name:d.name, tag:d.pos || "", type:d.kind === "pit" ? "pit" : "pos", ht:d.ht || "–", wt:d.wt || "–", bt:`${(d.bats||"R")[0]}/${(d.thr||"R")[0]}`, home:d.home || "", next:d.next || "DRBG evaluation",
-        date:dt.toISOString().slice(0,10), dateL:dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}), secs:{Athletic:avg(a), [d.kind === "pit" ? "Pitching" : "Baseball"]:avg(b)}, avg:avg([...a,...b]),
+      return {id:d.id, name:d.name, tag:d.pos || "", type:d.kind === "pit" ? "pit" : "pos", ht:d.ht || "–", wt:d.wt || "–", bt:`${(d.bats||"R")[0]}/${(d.thr||"R")[0]}`, home:d.home || "", next:d.next || `${O.org.shortName} evaluation`,
+        date:dt.toISOString().slice(0,10), dateL:dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}), secs:Object.fromEntries(secIds.map((k, i) => [O.sections[k].short || O.sections[k].title, avg(per[i])])), avg:avg(per.flat()),
         note:(d.bio || d.sum || "").slice(0, 160) + ((d.bio || d.sum || "").length > 160 ? "…" : "")};
     }).filter(p => p.name && !PLAYERS.some(q => q.id === p.id));
     if (add.length) { PLAYERS.push(...add); renderPortal(); $("#pCount").innerHTML = `<div><b>${PLAYERS.length}</b><span>Reports</span></div><div><b>${PLAYERS.filter(p=>p.type==="pit").length}</b><span>Pitchers</span></div><div><b>${PLAYERS.filter(p=>p.type==="pos").length}</b><span>Position</span></div>`; }
@@ -2220,7 +2208,7 @@ function route(){
   if (want === "rpt"){ const [rid, rtab] = h.slice(2).split("/"); renderReport(rid, rtab); window.scrollTo(0,0); }
   else if (want === "scout"){ scoutOpen(h === "scout-edit" ? "ed" : "dash"); document.title = "Scout Portal · DRBG"; }
   else if (want === "portal"){ if (view !== "portal") { renderPortal(); window.scrollTo(0,0); } }
-  else { document.title = "Don Reynolds Baseball Group"; if (h && h !== "top") { const el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0,0); }
+  else { document.title = window.ORG.org.name; if (h && h !== "top") { const el = document.getElementById(h); if (el) el.scrollIntoView(); } else window.scrollTo(0,0); }
   view = want;
   spy();
 }

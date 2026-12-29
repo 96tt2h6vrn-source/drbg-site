@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Don Reynolds Baseball Group">
+  <circle cx="100" cy="100" r="98" fill="#0B0B0B"/>
+  <circle cx="100" cy="100" r="61" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <path id="arcTop" d="M 30 100 A 70 70 0 0 1 170 100" fill="none"/>
+  <path id="arcBot" d="M 12 100 A 88 88 0 0 0 188 100" fill="none"/>
+  <text font-family="'Source Sans 3','Arial Black',Arial,sans-serif" font-weight="900" font-size="25" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">DON REYNOLDS</textPath></text>
+  <text font-family="'Source Sans 3','Arial Black',Arial,sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="1.5"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BASEBALL GROUP</textPath></text>
+  <path d="M100 52 L148 100 L100 148 L52 100 Z" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="100" cy="100" r="25" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M86 80 Q97 100 86 120 M114 80 Q103 100 114 120" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+  <path d="M41 100 L48 93 L55 100 L48 107 Z M145 100 L152 93 L159 100 L152 107 Z" fill="#FFFFFF"/>
+</svg>

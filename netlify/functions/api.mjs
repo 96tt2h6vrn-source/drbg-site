@@ -1,20 +1,27 @@
-// DRBG scout back end. One function serves every /api/* route.
-// Storage: Netlify Blobs (store "drbg": users/<name>, reports/<id>).
+// Scout back end. One function serves every /api/* route.
+// Everything organization-specific (tools, grade scale, report fields, store name) comes from the
+// active config, copied here by scripts/build.mjs from config/org.json (or ORG_CONFIG).
+// Storage: Netlify Blobs (store "<config id>": users/<name>, reports/<id>).
 // Auth: username + password (scrypt), signed session cookie (SESSION_SECRET).
 import { getStore } from "@netlify/blobs";
 import { scryptSync, randomBytes, timingSafeEqual, createHmac } from "node:crypto";
+import ORG from "./org.active.json";
+import { validate, textKeys, allTools } from "../../scripts/validate.mjs";
 
-const COOKIE = "drbg_session";
+const problems = validate(ORG);
+if (problems.length) throw new Error("Invalid org config: " + problems.join("; "));
+
+const COOKIE = `${ORG.id}_session`;
 const SESSION_DAYS = 14;
 const ROLES = ["admin", "scout"];
-const TOOLS = {
-  ath: ["Feet", "Hands", "Reactions", "Body Control", "Strength", "Physical Development"],
-  pos: ["Fielding", "Range", "Running", "Arm Strength", "Arm Accuracy", "Hitting", "Power"],
-  pit: ["Arm Action", "Throwing Effort", "Arm Strength", "Delivery", "Control", "Fastball", "Off Speed"],
-};
-const TEXT = ["name", "pos", "num", "ht", "wt", "bats", "thr", "grad", "hs", "team", "home", "next", "ev", "date", "scout", "bio", "sum", "pD", "pP", "sD", "sP", "focus"];
+const TOOLS = allTools(ORG);
+const TEXT = textKeys(ORG);
+const KINDS = ORG.templates.map(t => t.id);
+const GRADES = ORG.grading.scale.map(s => s.value);
+const PROJ = ORG.projection.levels.map((_, i) => i + 1);
+const REQUIRED = ORG.profile.fields.filter(f => f.required);
 
-const store = () => getStore({ name: "drbg", consistency: "strong" });
+const store = () => getStore({ name: ORG.id, consistency: "strong" });
 const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...headers } });
 const bad = (msg, status = 400) => json({ error: msg }, status);
@@ -57,14 +64,14 @@ async function auth(req) {
 /* ---------- reports ---------- */
 const clean = (s, n = 4000) => String(s ?? "").slice(0, n);
 function sanitize(d) {
-  const r = { kind: d.kind === "pit" ? "pit" : "pos", proj: [1, 2, 3].includes(+d.proj) ? +d.proj : null, g: {} };
+  const r = { kind: KINDS.includes(d.kind) ? d.kind : KINDS[0], proj: PROJ.includes(+d.proj) ? +d.proj : null, g: {} };
   for (const k of TEXT) r[k] = clean(d[k]);
   const photo = String(d.photo || "");
   r.photo = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo) && photo.length < 400000 ? photo : "";
-  for (const t of [...TOOLS.ath, ...TOOLS.pos, ...TOOLS.pit]) {
+  for (const t of TOOLS) {
     const v = d.g?.[t];
     if (!v) continue;
-    const g = [1, 2, 3, 4, 5].includes(+v[0]) ? +v[0] : null, c = clean(v[1], 1000);
+    const g = GRADES.includes(+v[0]) ? +v[0] : null, c = clean(v[1], 1000);
     if (g || c) r.g[t] = [g, c];
   }
   return r;
@@ -188,7 +195,8 @@ export default async (req, context) => {
       if (m === "POST" && action === "submit") { if (r.status === "draft") r.status = "review"; r.updated = new Date().toISOString(); await putReport(r); return json(summary(r)); }
       if (m === "POST" && action === "publish") {
         if (!admin) return bad("Only an admin can publish", 403);
-        if (!r.data.name || !r.data.pos) return bad("Add the player's name and position before publishing");
+        const missing = REQUIRED.filter(f => !r.data[f.key]).map(f => f.label.toLowerCase());
+        if (missing.length) return bad(`Add the ${missing.join(" and ")} before publishing`);
         r.status = "published"; r.published = new Date().toISOString(); r.publishedBy = me.user; r.updated = r.published;
         // Give the public page a readable address the first time it is published.
         if (r.id.startsWith("player-") && slug(r.data.name) !== "player") {

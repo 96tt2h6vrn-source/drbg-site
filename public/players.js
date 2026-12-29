@@ -1,5 +1,6 @@
-/* DRBG sample player reports. Names and identifying details are changed. Same shape the scout portal saves. */
-window.DRBG_PLAYERS = {
+/* Built-in reports for this organization (DRBG samples: names and identifying details are changed).
+   Same shape the scout portal saves. Optional: an organization can ship an empty object. */
+window.PLAYERS = {
  "morrow": {
   "id": "morrow",
   "kind": "pos",
@@ -641,3 +642,16 @@ window.DRBG_PLAYERS = {
   "sources": ""
  }
 };
+
+/* Optional example the scout form can load ("Load the example"). */
+window.EXAMPLE_REPORT = {kind:"pos", proj:3, photo:"",
+  name:"Jace Morrow", pos:"SS / 2B", num:"5", ht:"5'10\"", wt:"175", bats:"Switch", thr:"Right", grad:"2026", hs:"", team:"", home:"Arizona", next:"Division I commit", ev:"Fall Top Prospects Showcase", date:"2026-09-27", scout:"Scout code DR",
+  bio:"Switch-hitting middle infielder with the actions to stay at shortstop. Has grown from 5'6\" and 135 lb in our first look in 2021 to 5'10\" and 175 lb. Plus runner with 6.41 sixty times at showcases. Profiles as a lead-off hitter.",
+  sum:"Developing into a true shortstop with speed and explosiveness on the bases and in the field. His bat plays up, and his approach and aggressiveness will carry him beyond the next level. Quick hands and feet, a quick release and a strong arm. Confidence and awareness far beyond his age, with great makeup: grounded, focused and coachable. A player with a plus future.",
+  pD:"Quick-reacting middle infielder with a well-proportioned frame, big hands and a quick first step. Reactions and agility well beyond his age group.",
+  pP:"Stay long and loose and protect the natural movement he already brings. Off-season functional strength, agility and conditioning focused on movement and core strength.",
+  sD:"Plus arm, quick and sure hands, and smooth, consistent glove work at shortstop. Lead-off hitter with above-average bat-to-ball skill and situational awareness. Above-average runner and base stealer.",
+  sP:"Leave his quickness and aggressive approach alone. Keep the line-drive, gap-to-gap focus while power comes with strength. On defense, keep changes to a minimum and work on adjusting to game speed.",
+  focus:"Arm accuracy, Right-side power, Functional strength",
+  g:{"Feet":[5,"Quick, light feet with a fast first step. Gets into throwing position without wasted steps."],"Hands":[5,"Soft, sure hands. Good glove control, quick and clean on the exchange."],"Reactions":[5,"Reactions and agility well beyond his age group."],"Body Control":[5,"Charges, goes in the hole and up the middle under control."],"Strength":[4,"Added real muscle since 2021. Strong, lean middle-infield build."],"Physical Development":[5,"Has grown into a prototypical young shortstop body."],
+     "Fielding":[5,"Natural, smooth and consistent with the glove. Flashes next-level defense."],"Range":[5,"Gets to balls in the hole and up the middle."],"Running":[5,"6.41 sixty and 26 steals in 33 senior games."],"Arm Strength":[5,"89 mph across the infield. Our 2022 call for a plus arm came true."],"Arm Accuracy":[4,"Accurate on routine plays. Can rush throws trying to force the action."],"Hitting":[5,"Above-average bat-to-ball skill from both sides. Profiles as a lead-off hitter."],"Power":[4,"Gap-to-gap power now, with pull-side pop from the left side."]}};
